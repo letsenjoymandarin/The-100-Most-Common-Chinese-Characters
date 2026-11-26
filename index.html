@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>常用漢字一百選：字頻 1–100 互動習字帖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette & surface tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Non-Latin Chinese coverage paired with Kiln voices) */
+      --font-headline: 'Shippori Mincho', 'Noto Serif TC', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+      --font-glyph: 'Noto Serif TC', 'Shippori Mincho', 'BiauKai', 'DFKai-SB', serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared tokens */
+      --positive: #3f5e42;
+      --warning: #8a6f48;
+      --focus: #4a5d46;
+      --grid-guide: #d4b9b2;
+      --watermark-ink: #cfc8b8;
+
+      /* Focused Tool Type Scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .masthead-copy {
+      max-width: 65ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Washi cards */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Global Study Controls */
+    .controls-bar {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .segmented {
+      display: inline-flex;
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--background);
+      overflow: hidden;
+      min-height: 44px;
+    }
+    .seg-btn {
+      flex: 1 1 0;
+      border: none;
+      background: transparent;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+      white-space: nowrap;
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-moss {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-moss:hover:not(:disabled) {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--background);
+    }
+    .btn-cinnabar[aria-pressed="true"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Main Workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .rank-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+
+    /* Flashcard Hero */
+    .flashcard-panel {
+      container-type: inline-size;
+    }
+    .char-hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    @container (max-width: 440px) {
+      .char-hero {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+    }
+    .char-tile {
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      font-family: var(--font-glyph);
+      font-size: 5.5rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--on-surface);
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .char-tile:hover {
+      background: var(--surface-container);
+    }
+    .char-tile-rank {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .char-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .counterpart-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+    }
+    .tag-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--background);
+    }
+    .phonetics-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+    .zhuyin-display {
+      font-family: var(--font-body);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: 0.04em;
+    }
+    .pinyin-display {
+      font-family: var(--font-label);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .phonetic-hidden {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      border: var(--rule-linen);
+      cursor: pointer;
+    }
+    .alt-reading {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .audio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .meaning-box {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .meaning-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .meaning-text {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .words-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .word-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    .word-main {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .word-hanzi {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .word-pron {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .word-gloss {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+    }
+
+    .card-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    /* Stroke Studio */
+    .studio-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .mizige-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .mizige-frame {
+      position: relative;
+      width: min(320px, 100%);
+      aspect-ratio: 1 / 1;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+    }
+    .mizige-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .draw-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .watermark-char {
+      font-family: var(--font-glyph);
+      font-size: 80px;
+      font-weight: 500;
+      fill: var(--watermark-ink);
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .stroke-status-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+    }
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+      width: 100%;
+    }
+    .studio-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      justify-content: center;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .check-pill input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+    }
+    .stroke-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      width: 100%;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .step-chip {
+      min-height: 36px;
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      color: var(--on-surface-variant);
+    }
+    .step-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-chip.done {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Inline feedback notice */
+    .inline-notice {
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-left: 2px solid var(--secondary);
+      min-height: 2rem;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .inline-notice.is-error {
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+    .inline-notice.is-positive {
+      border-left-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Quiz Section */
+    .quiz-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      padding: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option-char {
+      font-family: var(--font-glyph);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .quiz-option.is-correct {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* 1-100 Character Grid */
+    .grid-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-sumi);
+      margin-bottom: var(--space-md);
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(84px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .grid-tile {
+      position: relative;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .grid-tile:hover {
+      background: var(--surface-container);
+    }
+    .grid-tile.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .grid-tile.is-mastered:not(.is-active) {
+      border-left: 3px solid var(--secondary);
+    }
+    .grid-rank {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      opacity: 0.72;
+    }
+    .grid-star {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+    .grid-tile.is-active .grid-star {
+      color: var(--on-primary);
+    }
+    .grid-char {
+      font-family: var(--font-glyph);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-top: var(--space-xs);
+    }
+    .grid-phonetic {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      line-height: 1.2;
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    /* Footer */
+    .page-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 860px) {
+      .workbench-grid, .quiz-panel {
+        grid-template-columns: 1fr;
+      }
+      .metrics-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .masthead {
+        gap: var(--space-sm);
+      }
+      .char-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(74px, 100%), 1fr));
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-copy">
+        <div class="kicker">字頻 001–100 · 臺灣繁簡雙標音互動習字帖</div>
+        <h1 class="display">常用漢字一百選：字頻 1–100 互動習字與字卡</h1>
+        <p class="subhead-moss">整合字頻 1–50 與 51–100 核心百字，支援繁體／簡體即時切換、注音與漢語拼音對照、國語語音朗讀，以及米字格筆順動畫與描紅練習。</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">字頻百選</div>
+    </header>
+
+    <!-- Progress Strip -->
+    <section class="metrics-strip" aria-label="學習進度摘要">
+      <div class="washi-card">
+        <div class="metric-label">熟練進度（已標記熟練）</div>
+        <div class="metric-value" id="metric-mastered">0 / 100</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="metric-note" id="metric-starred">已收藏 0 字 · 練習次數 0 次</div>
+      </div>
+      <div class="washi-card">
+        <div class="metric-label">目前字卡與頻率區間</div>
+        <div class="metric-value" id="metric-current">第 1 名 · 的</div>
+        <div class="metric-note" id="metric-tier">字頻 1–50 基礎核心（覆蓋日常約四分之一文本）</div>
+      </div>
+      <div class="washi-card">
+        <div class="metric-label">聽音辨字測驗紀錄</div>
+        <div class="metric-value" id="metric-quiz">0 / 0</div>
+        <div class="metric-note" id="metric-quiz-rate">尚未作答 · 下方測驗區可隨時練習</div>
+      </div>
+    </section>
+
+    <!-- Global Study Controls -->
+    <section class="controls-bar" aria-label="顯示與篩選設定">
+      <div class="control-group">
+        <span class="control-label">字體顯示（繁簡切換）</span>
+        <div class="segmented" role="group" aria-label="字體切換">
+          <button type="button" class="seg-btn" id="btn-script-trad" aria-pressed="true" onclick="setScriptMode('trad')">繁體中文</button>
+          <button type="button" class="seg-btn" id="btn-script-simp" aria-pressed="false" onclick="setScriptMode('simp')">簡體中文</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="select-phonetic">標音顯示方式</label>
+        <select id="select-phonetic" class="field-select" onchange="setPhoneticMode(this.value)">
+          <option value="both">注音符號 + 漢語拼音</option>
+          <option value="zhuyin">僅顯示注音符號</option>
+          <option value="pinyin">僅顯示漢語拼音</option>
+          <option value="hide">隱藏標音（自我測驗）</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="select-filter">字彙範圍篩選</label>
+        <select id="select-filter" class="field-select" onchange="setFilterMode(this.value)">
+          <option value="all">全部百字（1–100）</option>
+          <option value="top50">基礎核心（1–50）</option>
+          <option value="next50">進階高頻（51–100）</option>
+          <option value="diff">繁簡異形字</option>
+          <option value="unmastered">尚未熟練字</option>
+          <option value="starred">已收藏字卡</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="input-search">搜尋漢字／拼音／注音／字義</label>
+        <input id="input-search" type="search" class="field-input" placeholder="輸入 如：國、guo、ㄍㄨㄛˊ…" oninput="setSearchQuery(this.value)">
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">語音朗讀語速</span>
+        <div class="segmented" role="group" aria-label="語音朗讀速度">
+          <button type="button" class="seg-btn" id="btn-rate-slow" aria-pressed="false" onclick="setSpeechRate(0.7)">0.7× 慢速</button>
+          <button type="button" class="seg-btn" id="btn-rate-normal" aria-pressed="true" onclick="setSpeechRate(1.0)">1.0× 標準</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workbench -->
+    <main class="workbench-grid">
+      <!-- Left: Flashcard Browser -->
+      <section class="washi-card flashcard-panel" aria-label="互動字卡瀏覽區">
+        <div class="panel-header">
+          <h2 class="section-title">字卡瀏覽與發音</h2>
+          <div class="nav-row">
+            <button type="button" class="btn" onclick="stepCard(-1)" aria-label="上一個字卡">
+              <i data-lucide="chevron-left" class="btn-icon" aria-hidden="true"></i>上一字
+            </button>
+            <span class="rank-badge" id="card-rank-badge">#001 / 100</span>
+            <button type="button" class="btn" onclick="stepCard(1)" aria-label="下一個字卡">
+              下一字<i data-lucide="chevron-right" class="btn-icon" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn" onclick="pickRandomCard()" title="隨機抽取字卡">
+              <i data-lucide="shuffle" class="btn-icon" aria-hidden="true"></i>抽字
+            </button>
+          </div>
+        </div>
+
+        <div class="char-hero">
+          <div class="char-tile" id="hero-char-tile" role="button" tabindex="0" onclick="speakCurrentChar()" onkeydown="handleHeroKey(event)" title="點擊聆聽發音">
+            <span class="char-tile-rank" id="hero-tile-rank">#01</span>
+            <span id="hero-char-text">的</span>
+          </div>
+
+          <div class="char-meta">
+            <div class="counterpart-row">
+              <span class="tag" id="tag-counterpart">繁簡同形</span>
+              <span class="tag" id="tag-radical">部首：白 · 8 畫</span>
+            </div>
+
+            <div class="phonetics-box" id="phonetics-box">
+              <span class="zhuyin-display" id="display-zhuyin">ㄉㄜ˙</span>
+              <span class="pinyin-display" id="display-pinyin">de</span>
+            </div>
+            <div class="alt-reading" id="display-alt-reading"></div>
+
+            <div class="audio-actions">
+              <button type="button" class="btn btn-primary" onclick="speakCurrentChar()">
+                <i data-lucide="volume-2" class="btn-icon" aria-hidden="true"></i>朗讀單字
+              </button>
+              <button type="button" class="btn" id="btn-toggle-blind" onclick="toggleCardBlind()">
+                <i data-lucide="eye-off" class="btn-icon" aria-hidden="true"></i>遮蔽提示
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inline-notice" id="tts-status" style="display:none; margin-bottom: var(--space-md);"></div>
+
+        <div class="meaning-box">
+          <div class="meaning-title">核心字義與用法說明</div>
+          <p class="meaning-text" id="display-meaning">所屬關係助詞、形容詞詞尾（of, 's; grammatical particle）</p>
+        </div>
+
+        <div class="meaning-title">高頻詞彙與語音例句（點擊喇叭可聆聽詞彙發音）</div>
+        <div class="words-list" id="words-list"></div>
+
+        <div class="card-footer-actions">
+          <button type="button" class="btn btn-cinnabar" id="btn-star" aria-pressed="false" onclick="toggleStar()">
+            <i data-lucide="star" class="btn-icon" aria-hidden="true"></i>收藏字卡
+          </button>
+          <button type="button" class="btn btn-moss" id="btn-master" aria-pressed="false" onclick="toggleMaster()">
+            <i data-lucide="check-circle-2" class="btn-icon" aria-hidden="true"></i>標記已熟練
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Stroke Order Animation & Tracing Studio -->
+      <section class="washi-card" aria-label="筆順動畫與習字練習區">
+        <div class="panel-header">
+          <h2 class="section-title">筆順動畫與描紅練習</h2>
+          <div class="segmented" role="group" aria-label="習字模式切換">
+            <button type="button" class="seg-btn" id="btn-mode-guided" aria-pressed="true" onclick="setPracticeMode('guided')">依序描紅</button>
+            <button type="button" class="seg-btn" id="btn-mode-free" aria-pressed="false" onclick="setPracticeMode('free')">自由臨摹</button>
+          </div>
+        </div>
+
+        <div class="mizige-stage">
+          <div class="stroke-status-bar">
+            <span id="stroke-info-label">第 1 / 8 畫 · 撇</span>
+            <span id="practice-progress-label" style="color: var(--secondary); font-weight: 500;">待書寫：第 1 畫</span>
+          </div>
+
+          <div class="mizige-frame" id="mizige-frame">
+            <svg id="mizige-svg" class="mizige-svg" viewBox="0 0 100 100" aria-label="米字格筆順畫布">
+              <!-- 米字格輔助線 -->
+              <g aria-hidden="true">
+                <line x1="50" y1="0" x2="50" y2="100" stroke="var(--grid-guide)" stroke-width="0.6" stroke-dasharray="2,2" />
+                <line x1="0" y1="50" x2="100" y2="50" stroke="var(--grid-guide)" stroke-width="0.6" stroke-dasharray="2,2" />
+                <line x1="0" y1="0" x2="100" y2="100" stroke="var(--grid-guide)" stroke-width="0.5" stroke-dasharray="1.5,2.5" />
+                <line x1="100" y1="0" x2="0" y2="100" stroke="var(--grid-guide)" stroke-width="0.5" stroke-dasharray="1.5,2.5" />
+              </g>
+              <!-- 底字參考 -->
+              <text id="svg-watermark" class="watermark-char" x="50" y="51">的</text>
+              <!-- 筆順向量層 -->
+              <g id="svg-ghost-strokes"></g>
+              <g id="svg-completed-strokes"></g>
+              <g id="svg-active-stroke"></g>
+              <g id="svg-stroke-numbers"></g>
+            </svg>
+            <canvas id="draw-canvas" class="draw-canvas"></canvas>
+          </div>
+
+          <div class="inline-notice" id="practice-feedback">可點擊「播放筆順」觀看動畫，或直接在米字格中依序起筆書寫。</div>
+
+          <div class="studio-controls">
+            <button type="button" class="btn btn-primary" id="btn-play-strokes" onclick="togglePlayStrokes()">
+              <i data-lucide="play" class="btn-icon" aria-hidden="true"></i>播放筆順
+            </button>
+            <button type="button" class="btn" onclick="stepStroke(-1)">
+              <i data-lucide="skip-back" class="btn-icon" aria-hidden="true"></i>上一筆
+            </button>
+            <button type="button" class="btn" onclick="stepStroke(1)">
+              下一筆<i data-lucide="skip-forward" class="btn-icon" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn" onclick="showCurrentHint()">
+              <i data-lucide="sparkles" class="btn-icon" aria-hidden="true"></i>此筆提示
+            </button>
+            <button type="button" class="btn" onclick="undoDrawing()">
+              <i data-lucide="undo-2" class="btn-icon" aria-hidden="true"></i>復原
+            </button>
+            <button type="button" class="btn" onclick="clearPractice()">
+              <i data-lucide="eraser" class="btn-icon" aria-hidden="true"></i>清除重寫
+            </button>
+          </div>
+
+          <div class="studio-options">
+            <label class="check-pill">
+              <input type="checkbox" id="chk-watermark" checked onchange="toggleWatermark(this.checked)">
+              <span>顯示底字參考</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chk-numbers" checked onchange="toggleStrokeNumbers(this.checked)">
+              <span>顯示筆順編號</span>
+            </label>
+            <div class="control-group" style="flex-direction: row; align-items: center;">
+              <label class="control-label" for="select-speed">動畫速度</label>
+              <select id="select-speed" class="field-select" style="min-height: 36px; width: auto;" onchange="setAnimSpeed(this.value)">
+                <option value="1100">慢速</option>
+                <option value="700" selected>標準</option>
+                <option value="400">快速</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stroke-steps" id="stroke-steps" aria-label="筆畫步驟列表"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Interactive Quick Quiz -->
+    <section class="washi-card" aria-label="聽音辨字互動測驗">
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">聽音辨字小測驗</h2>
+          <div style="font-size: 0.875rem; color: var(--on-surface-variant);">依目前繁簡設定與篩選範圍出題，結合語音朗讀與標音測驗識字力。</div>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-primary" onclick="speakQuizPrompt()">
+            <i data-lucide="volume-2" class="btn-icon" aria-hidden="true"></i>再聽一次發音
+          </button>
+          <button type="button" class="btn" onclick="nextQuizQuestion()">
+            <i data-lucide="refresh-cw" class="btn-icon" aria-hidden="true"></i>換下一題
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-panel">
+        <div>
+          <div class="metric-label">題目提示</div>
+          <div class="phonetics-box" style="margin-bottom: var(--space-xs);">
+            <span class="zhuyin-display" id="quiz-zhuyin">ㄉㄜ˙</span>
+            <span class="pinyin-display" id="quiz-pinyin">de</span>
+          </div>
+          <p class="meaning-text" id="quiz-clue" style="margin-bottom: var(--space-sm);">詞義提示：所屬關係助詞、形容詞詞尾</p>
+          <div class="inline-notice" id="quiz-feedback">請選出與讀音及詞義相符的漢字。</div>
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+    </section>
+
+    <!-- 1-100 Grid Explorer -->
+    <section aria-label="字頻 1–100 全字總覽">
+      <div id="grid-container"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <div>
+        資料參考：教材《字頻 1–50》與《The Most Common Chinese Characters 51–100》高頻字表；國語讀音與筆順依臺灣教育部標準校訂，簡體字依《通用規範漢字表》對照。
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn" onclick="exportProgressCsv()">
+          <i data-lucide="download" class="btn-icon" aria-hidden="true"></i>匯出學習紀錄 (CSV)
+        </button>
+        <button type="button" class="btn" id="btn-reset-progress" onclick="resetProgress(this)">
+          <i data-lucide="rotate-ccw" class="btn-icon" aria-hidden="true"></i>重設學習紀錄
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. Top 1-100 Most Common Chinese Characters Dataset (Taiwan Traditional + Simplified)
+    // =========================================================================
+    const CHAR_DATA = [
+      // 1-50
+      { r: 1, t: `的`, s: `的`, z: `ㄉㄜ˙`, p: `de`, alt: `另讀 ㄉㄧˋ (目的)、ㄉㄧˊ (的確)`, rad: `白`, st: 8, ss: 8, m: `所屬助詞、形容詞詞尾（of, 's; possessive particle）`, w: [{ t: `我的`, s: `我的`, z: `ㄨㄛˇ ㄉㄜ˙`, p: `wǒ de`, g: `my / mine` }, { t: `目的`, s: `目的`, z: `ㄇㄨˋ ㄉㄧˋ`, p: `mùdì`, g: `purpose / goal` }] },
+      { r: 2, t: `一`, s: `一`, z: `ㄧ`, p: `yī`, alt: `連讀時有變調 ㄧˊ / ㄧˋ`, rad: `一`, st: 1, ss: 1, m: `數字 1、單一、全部（one, single, whole）`, w: [{ t: `一起`, s: `一起`, z: `ㄧˋ ㄑㄧˇ`, p: `yìqǐ`, g: `together` }, { t: `一定`, s: `一定`, z: `ㄧˊ ㄉㄧㄥˋ`, p: `yídìng`, g: `definitely` }] },
+      { r: 3, t: `是`, s: `是`, z: `ㄕˋ`, p: `shì`, alt: ``, rad: `日`, st: 9, ss: 9, m: `判斷動詞「為」、對、正確（to be; yes, right）`, w: [{ t: `但是`, s: `但是`, z: `ㄉㄢˋ ㄕˋ`, p: `dànshì`, g: `but / however` }, { t: `可是`, s: `可是`, z: `ㄎㄜˇ ㄕˋ`, p: `kěshì`, g: `but` }] },
+      { r: 4, t: `不`, s: `不`, z: `ㄅㄨˋ`, p: `bù`, alt: `在四聲字前變調為 ㄅㄨˊ (bú)`, rad: `一`, st: 4, ss: 4, m: `否定副詞、沒有（not, no）`, w: [{ t: `不是`, s: `不是`, z: `ㄅㄨˊ ㄕˋ`, p: `búshì`, g: `is not` }, { t: `不錯`, s: `不错`, z: `ㄅㄨˊ ㄘㄨㄛˋ`, p: `búcuò`, g: `pretty good` }] },
+      { r: 5, t: `了`, s: `了`, z: `ㄌㄜ˙`, p: `le`, alt: `另讀 ㄌㄧㄠˇ (了解、明瞭)`, rad: `亅`, st: 2, ss: 2, m: `動態助詞（動作完成或狀態改變）；完結（completed action particle）`, w: [{ t: `好了`, s: `好了`, z: `ㄏㄠˇ ㄌㄜ˙`, p: `hǎo le`, g: `ready / done` }, { t: `了解`, s: `了解`, z: `ㄌㄧㄠˇ ㄐㄧㄝˇ`, p: `liǎojiě`, g: `to understand` }] },
+      { r: 6, t: `在`, s: `在`, z: `ㄗㄞˋ`, p: `zài`, alt: ``, rad: `土`, st: 6, ss: 6, m: `存在、位於、正在進行（at, in; to exist; ongoing）`, w: [{ t: `現在`, s: `现在`, z: `ㄒㄧㄢˋ ㄗㄞˋ`, p: `xiànzài`, g: `now` }, { t: `在家`, s: `在家`, z: `ㄗㄞˋ ㄐㄧㄚ`, p: `zàijiā`, g: `at home` }] },
+      { r: 7, t: `人`, s: `人`, z: `ㄖㄣˊ`, p: `rén`, alt: ``, rad: `人`, st: 2, ss: 2, m: `人類、他人、人員（person, people, human）`, w: [{ t: `人們`, s: `人们`, z: `ㄖㄣˊ ㄇㄣ˙`, p: `rénmen`, g: `people` }, { t: `大人`, s: `大人`, z: `ㄉㄚˋ ㄖㄣˊ`, p: `dàrén`, g: `adult` }] },
+      { r: 8, t: `有`, s: `有`, z: `ㄧㄡˇ`, p: `yǒu`, alt: ``, rad: `月`, st: 6, ss: 6, m: `擁有、存在、發生（to have; there is）`, w: [{ t: `沒有`, s: `没有`, z: `ㄇㄟˊ ㄧㄡˇ`, p: `méiyǒu`, g: `do not have` }, { t: `有趣`, s: `有趣`, z: `ㄧㄡˇ ㄑㄩˋ`, p: `yǒuqù`, g: `interesting` }] },
+      { r: 9, t: `我`, s: `我`, z: `ㄨㄛˇ`, p: `wǒ`, alt: ``, rad: `戈`, st: 7, ss: 7, m: `第一人稱代名詞「自己」（I, me）`, w: [{ t: `我們`, s: `我们`, z: `ㄨㄛˇ ㄇㄣ˙`, p: `wǒmen`, g: `we / us` }, { t: `自我`, s: `自我`, z: `ㄗˋ ㄨㄛˇ`, p: `zìwǒ`, g: `self` }] },
+      { r: 10, t: `他`, s: `他`, z: `ㄊㄚ`, p: `tā`, alt: ``, rad: `人`, st: 5, ss: 5, m: `第三人稱代名詞（he, him; other）`, w: [{ t: `他們`, s: `他们`, z: `ㄊㄚ ㄇㄣ˙`, p: `tāmen`, g: `they / them` }, { t: `其他`, s: `其他`, z: `ㄑㄧˊ ㄊㄚ`, p: `qítā`, g: `other / else` }] },
+      { r: 11, t: `這`, s: `这`, z: `ㄓㄜˋ`, p: `zhè`, alt: `口語亦讀 ㄓㄟˋ (zhèi)`, rad: `辵`, st: 10, ss: 7, m: `近指代名詞（this, these）`, w: [{ t: `這個`, s: `这个`, z: `ㄓㄜˋ ㄍㄜ˙`, p: `zhège`, g: `this one` }, { t: `這裡`, s: `这里`, z: `ㄓㄜˋ ㄌㄧˇ`, p: `zhèlǐ`, g: `here` }] },
+      { r: 12, t: `個`, s: `个`, z: `ㄍㄜ˙`, p: `ge`, alt: `重讀 ㄍㄜˋ (個人、個別)`, rad: `人`, st: 10, ss: 3, m: `通用量詞；單獨的（general measure word; individual）`, w: [{ t: `一個`, s: `一个`, z: `ㄧˊ ㄍㄜ˙`, p: `yíge`, g: `one (item)` }, { t: `個人`, s: `个人`, z: `ㄍㄜˋ ㄖㄣˊ`, p: `gèrén`, g: `individual` }] },
+      { r: 13, t: `們`, s: `们`, z: `ㄇㄣ˙`, p: `men`, alt: ``, rad: `人`, st: 10, ss: 5, m: `表示人稱或人物複數的詞尾（plural marker for people）`, w: [{ t: `我們`, s: `我们`, z: `ㄨㄛˇ ㄇㄣ˙`, p: `wǒmen`, g: `we` }, { t: `你們`, s: `你们`, z: `ㄋㄧˇ ㄇㄣ˙`, p: `nǐmen`, g: `you (plural)` }] },
+      { r: 14, t: `中`, s: `中`, z: `ㄓㄨㄥ`, p: `zhōng`, alt: `另讀 ㄓㄨㄥˋ (命中、中毒)`, rad: `丨`, st: 4, ss: 4, m: `中央、中間、過程之中（middle, center, within）`, w: [{ t: `中文`, s: `中文`, z: `ㄓㄨㄥ ㄨㄣˊ`, p: `Zhōngwén`, g: `Chinese language` }, { t: `中間`, s: `中间`, z: `ㄓㄨㄥ ㄐㄧㄢ`, p: `zhōngjiān`, g: `middle` }] },
+      { r: 15, t: `來`, s: `来`, z: `ㄌㄞˊ`, p: `lái`, alt: ``, rad: `人`, st: 8, ss: 7, m: `由彼到此、將來、做某事（to come; coming）`, w: [{ t: `出來`, s: `出来`, z: `ㄔㄨ ㄌㄞˊ`, p: `chūlái`, g: `to come out` }, { t: `原來`, s: `原来`, z: `ㄩㄢˊ ㄌㄞˊ`, p: `yuánlái`, g: `originally; turns out` }] },
+      { r: 16, t: `上`, s: `上`, z: `ㄕㄤˋ`, p: `shàng`, alt: `作方位詞尾常讀輕聲 ˙ㄕㄤ`, rad: `一`, st: 3, ss: 3, m: `位置在頂端、前往、開始（up, on, above; to go up）`, w: [{ t: `上面`, s: `上面`, z: `ㄕㄤˋ ㄇㄧㄢˋ`, p: `shàngmiàn`, g: `above / top` }, { t: `上班`, s: `上班`, z: `ㄕㄤˋ ㄅㄢ`, p: `shàngbān`, g: `go to work` }] },
+      { r: 17, t: `大`, s: `大`, z: `ㄉㄚˋ`, p: `dà`, alt: `另讀 ㄉㄞˋ (大夫)`, rad: `大`, st: 3, ss: 3, m: `體積廣、程度深、年長（big, large, great）`, w: [{ t: `大家`, s: `大家`, z: `ㄉㄚˋ ㄐㄧㄚ`, p: `dàjiā`, g: `everyone` }, { t: `大學`, s: `大学`, z: `ㄉㄚˋ ㄒㄩㄝˊ`, p: `dàxué`, g: `university` }] },
+      { r: 18, t: `為`, s: `为`, z: `ㄨㄟˋ`, p: `wèi`, alt: `亦讀 ㄨㄟˊ (作為、成為)`, rad: `火`, st: 9, ss: 4, m: `為了、替；作為、變成（for; to act as, to become）`, w: [{ t: `因為`, s: `因为`, z: `ㄧㄣ ㄨㄟˋ`, p: `yīnwèi`, g: `because` }, { t: `認為`, s: `认为`, z: `ㄖㄣˋ ㄨㄟˊ`, p: `rènwéi`, g: `to think / consider` }] },
+      { r: 19, t: `和`, s: `和`, z: `ㄏㄢˋ`, p: `hàn`, alt: `臺灣連詞常讀 ㄏㄢˋ；亦讀 ㄏㄜˊ (和平)`, rad: `口`, st: 8, ss: 8, m: `連詞「與、跟」；和平、溫順（and, with; harmony）`, w: [{ t: `和平`, s: `和平`, z: `ㄏㄜˊ ㄆㄧㄥˊ`, p: `hépíng`, g: `peace` }, { t: `我和你`, s: `我和你`, z: `ㄨㄛˇ ㄏㄢˋ ㄋㄧˇ`, p: `wǒ hé nǐ`, g: `you and me` }] },
+      { r: 20, t: `國`, s: `国`, z: `ㄍㄨㄛˊ`, p: `guó`, alt: ``, rad: `囗`, st: 11, ss: 8, m: `國家、邦域（country, nation, state）`, w: [{ t: `國家`, s: `国家`, z: `ㄍㄨㄛˊ ㄐㄧㄚ`, p: `guójiā`, g: `country / nation` }, { t: `國語`, s: `国语`, z: `ㄍㄨㄛˊ ㄩˇ`, p: `Guóyǔ`, g: `Mandarin` }] },
+      { r: 21, t: `地`, s: `地`, z: `ㄉㄧˋ`, p: `dì`, alt: `作副詞結構助詞讀 ㄉㄜ˙ (de)`, rad: `土`, st: 6, ss: 6, m: `土地、場所、地球；結構助詞（earth, land, place）`, w: [{ t: `地方`, s: `地方`, z: `ㄉㄧˋ ㄈㄤ`, p: `dìfāng`, g: `place` }, { t: `地圖`, s: `地图`, z: `ㄉㄧˋ ㄊㄨˊ`, p: `dìtú`, g: `map` }] },
+      { r: 22, t: `到`, s: `到`, z: `ㄉㄠˋ`, p: `dào`, alt: ``, rad: `刀`, st: 8, ss: 8, m: `抵達、去、達成結果（to arrive, to reach, until）`, w: [{ t: `來到`, s: `来到`, z: `ㄌㄞˊ ㄉㄠˋ`, p: `láidào`, g: `to arrive at` }, { t: `看到`, s: `看到`, z: `ㄎㄢˋ ㄉㄠˋ`, p: `kàndào`, g: `to see` }] },
+      { r: 23, t: `以`, s: `以`, z: `ㄧˇ`, p: `yǐ`, alt: ``, rad: `人`, st: 5, ss: 5, m: `用、拿；因為；界線標記（using, by means of; so as to）`, w: [{ t: `可以`, s: `可以`, z: `ㄎㄜˇ ㄧˇ`, p: `kěyǐ`, g: `can / may` }, { t: `以前`, s: `以前`, z: `ㄧˇ ㄑㄧㄢˊ`, p: `yǐqián`, g: `before / previously` }] },
+      { r: 24, t: `說`, s: `说`, z: `ㄕㄨㄛ`, p: `shuō`, alt: ``, rad: `言`, st: 14, ss: 9, m: `講話、表達、說明（to speak, to say, to explain）`, w: [{ t: `說話`, s: `说话`, z: `ㄕㄨㄛ ㄏㄨㄚˋ`, p: `shuōhuà`, g: `to talk` }, { t: `說明`, s: `说明`, z: `ㄕㄨㄛ ㄇㄧㄥˊ`, p: `shuōmíng`, g: `to explain` }] },
+      { r: 25, t: `時`, s: `时`, z: `ㄕˊ`, p: `shí`, alt: ``, rad: `日`, st: 10, ss: 7, m: `時間、時刻、季節（time, hour, period）`, w: [{ t: `時間`, s: `时间`, z: `ㄕˊ ㄐㄧㄢ`, p: `shíjiān`, g: `time` }, { t: `時候`, s: `时候`, z: `ㄕˊ ㄏㄡ˙`, p: `shíhou`, g: `moment / when` }] },
+      { r: 26, t: `要`, s: `要`, z: `ㄧㄠˋ`, p: `yào`, alt: `另讀 ㄧㄠ (要求、重要)`, rad: `襾`, st: 9, ss: 9, m: `想要、需要、即將、重要（to want, need; will; important）`, w: [{ t: `不要`, s: `不要`, z: `ㄅㄨˊ ㄧㄠˋ`, p: `búyào`, g: `don't` }, { t: `重要`, s: `重要`, z: `ㄓㄨㄥˋ ㄧㄠˋ`, p: `zhòngyào`, g: `important` }] },
+      { r: 27, t: `就`, s: `就`, z: `ㄐㄧㄡˋ`, p: `jiù`, alt: ``, rad: `尢`, st: 12, ss: 12, m: `立刻、正是、便、完成（then, at once, precisely）`, w: [{ t: `就是`, s: `就是`, z: `ㄐㄧㄡˋ ㄕˋ`, p: `jiùshì`, g: `that's right / namely` }, { t: `成就`, s: `成就`, z: `ㄔㄥˊ ㄐㄧㄡˋ`, p: `chéngjiù`, g: `achievement` }] },
+      { r: 28, t: `出`, s: `出`, z: `ㄔㄨ`, p: `chū`, alt: ``, rad: `凵`, st: 5, ss: 5, m: `從裡到外、顯現、產生（to go out, to appear, to produce）`, w: [{ t: `出去`, s: `出去`, z: `ㄔㄨ ㄑㄩˋ`, p: `chūqù`, g: `to go out` }, { t: `出發`, s: `出发`, z: `ㄔㄨ ㄈㄚ`, p: `chūfā`, g: `to set off` }] },
+      { r: 29, t: `會`, s: `会`, z: `ㄏㄨㄟˋ`, p: `huì`, alt: `另讀 ㄎㄨㄞˋ (會計)`, rad: `曰`, st: 13, ss: 6, m: `懂得、可能、聚會（can, know how to; will; meeting）`, w: [{ t: `不會`, s: `不会`, z: `ㄅㄨˊ ㄏㄨㄟˋ`, p: `búhuì`, g: `won't / cannot` }, { t: `開會`, s: `开会`, z: `ㄎㄞ ㄏㄨㄟˋ`, p: `kāihuì`, g: `hold a meeting` }] },
+      { r: 30, t: `可`, s: `可`, z: `ㄎㄜˇ`, p: `kě`, alt: ``, rad: `口`, st: 5, ss: 5, m: `能夠、允許、值得（can, may, able to）`, w: [{ t: `可能`, s: `可能`, z: `ㄎㄜˇ ㄋㄥˊ`, p: `kěnéng`, g: `possible / maybe` }, { t: `可愛`, s: `可爱`, z: `ㄎㄜˇ ㄞˋ`, p: `kě'ài`, g: `cute / lovely` }] },
+      { r: 31, t: `也`, s: `也`, z: `ㄧㄝˇ`, p: `yě`, alt: ``, rad: `乙`, st: 3, ss: 3, m: `同樣、亦、連……都（also, too, as well）`, w: [{ t: `也是`, s: `也是`, z: `ㄧㄝˇ ㄕˋ`, p: `yěshì`, g: `is also` }, { t: `也許`, s: `也许`, z: `ㄧㄝˇ ㄒㄩˇ`, p: `yěxǔ`, g: `perhaps` }] },
+      { r: 32, t: `你`, s: `你`, z: `ㄋㄧˇ`, p: `nǐ`, alt: ``, rad: `人`, st: 7, ss: 7, m: `第二人稱代名詞「對方」（you）`, w: [{ t: `你好`, s: `你好`, z: `ㄋㄧˇ ㄏㄠˇ`, p: `nǐhǎo`, g: `hello` }, { t: `你的`, s: `你的`, z: `ㄋㄧˇ ㄉㄜ˙`, p: `nǐ de`, g: `your / yours` }] },
+      { r: 33, t: `對`, s: `对`, z: `ㄉㄨㄟˋ`, p: `duì`, alt: ``, rad: `寸`, st: 14, ss: 5, m: `正確、朝向、一雙（correct; toward; pair）`, w: [{ t: `對不起`, s: `对不起`, z: `ㄉㄨㄟˋ ㄅㄨˋ ㄑㄧˇ`, p: `duìbuqǐ`, g: `sorry` }, { t: `對面`, s: `对面`, z: `ㄉㄨㄟˋ ㄇㄧㄢˋ`, p: `duìmiàn`, g: `opposite` }] },
+      { r: 34, t: `生`, s: `生`, z: `ㄕㄥ`, p: `shēng`, alt: ``, rad: `生`, st: 5, ss: 5, m: `生命、出生、生長、學生（life, birth, to grow, student）`, w: [{ t: `生活`, s: `生活`, z: `ㄕㄥ ㄏㄨㄛˊ`, p: `shēnghuó`, g: `life / living` }, { t: `學生`, s: `学生`, z: `ㄒㄩㄝˊ ㄕㄥ`, p: `xuésheng`, g: `student` }] },
+      { r: 35, t: `能`, s: `能`, z: `ㄋㄥˊ`, p: `néng`, alt: ``, rad: `肉`, st: 10, ss: 10, m: `能力、可以、能量（can, be able to; ability; energy）`, w: [{ t: `能力`, s: `能力`, z: `ㄋㄥˊ ㄌㄧˋ`, p: `nénglì`, g: `ability` }, { t: `能夠`, s: `能够`, z: `ㄋㄥˊ ㄍㄡˋ`, p: `nénggòu`, g: `to be able to` }] },
+      { r: 36, t: `而`, s: `而`, z: `ㄦˊ`, p: `ér`, alt: ``, rad: `而`, st: 6, ss: 6, m: `連接詞，表並列、轉折或遞進（and, yet, while）`, w: [{ t: `而且`, s: `而且`, z: `ㄦˊ ㄑㄧㄝˇ`, p: `érqiě`, g: `moreover` }, { t: `然而`, s: `然而`, z: `ㄖㄢˊ ㄦˊ`, p: `rán'ér`, g: `however` }] },
+      { r: 37, t: `子`, s: `子`, z: `ㄗˇ`, p: `zǐ`, alt: `作名詞詞尾讀輕聲 ㄗ˙ (zi)`, rad: `子`, st: 3, ss: 3, m: `兒子、小孩、種子；名詞詞尾（child, son, seed）`, w: [{ t: `孩子`, s: `孩子`, z: `ㄏㄞˊ ㄗ˙`, p: `háizi`, g: `child` }, { t: `桌子`, s: `桌子`, z: `ㄓㄨㄛ ㄗ˙`, p: `zhuōzi`, g: `table` }] },
+      { r: 38, t: `那`, s: `那`, z: `ㄋㄚˋ`, p: `nà`, alt: `口語亦讀 ㄋㄟˋ (nèi)`, rad: `邑`, st: 7, ss: 6, m: `遠指代名詞（that, those, then）`, w: [{ t: `那個`, s: `那个`, z: `ㄋㄚˋ ㄍㄜ˙`, p: `nàge`, g: `that one` }, { t: `那麼`, s: `那么`, z: `ㄋㄚˋ ㄇㄜ˙`, p: `nàme`, g: `so / in that case` }] },
+      { r: 39, t: `得`, s: `得`, z: `ㄉㄜˊ`, p: `dé`, alt: `助詞讀 ㄉㄜ˙ (de)；必須讀 ㄉㄟˇ (děi)`, rad: `彳`, st: 11, ss: 11, m: `獲得；程度補語助詞；必須（to get; particle; must）`, w: [{ t: `得到`, s: `得到`, z: `ㄉㄜˊ ㄉㄠˋ`, p: `dédào`, g: `to obtain` }, { t: `覺得`, s: `觉得`, z: `ㄐㄩㄝˊ ㄉㄜ˙`, p: `juéde`, g: `to feel / think` }] },
+      { r: 40, t: `於`, s: `于`, z: `ㄩˊ`, p: `yú`, alt: ``, rad: `方`, st: 8, ss: 3, m: `介詞：在、對於、比（in, at, to, than）`, w: [{ t: `關於`, s: `关于`, z: `ㄍㄨㄢ ㄩˊ`, p: `guānyú`, g: `about / regarding` }, { t: `於是`, s: `于是`, z: `ㄩˊ ㄕˋ`, p: `yúshì`, g: `thereupon / so` }] },
+      { r: 41, t: `著`, s: `着`, z: `ㄓㄜ˙`, p: `zhe`, alt: `另讀 ㄓㄠˊ (睡著)、ㄓㄨㄛˊ (穿著)、ㄓㄨˋ (著作)`, rad: `艸`, st: 12, ss: 11, m: `動態持續助詞；附著（ongoing state particle; touch）`, w: [{ t: `看著`, s: `看着`, z: `ㄎㄢˋ ㄓㄜ˙`, p: `kànzhe`, g: `watching` }, { t: `著急`, s: `着急`, z: `ㄓㄠˊ ㄐㄧˊ`, p: `zháojí`, g: `anxious` }] },
+      { r: 42, t: `下`, s: `下`, z: `ㄒㄧㄚˋ`, p: `xià`, alt: ``, rad: `一`, st: 3, ss: 3, m: `位置在低處、降落、下一個（down, below, next; to descend）`, w: [{ t: `下面`, s: `下面`, z: `ㄒㄧㄚˋ ㄇㄧㄢˋ`, p: `xiàmiàn`, g: `below / under` }, { t: `下午`, s: `下午`, z: `ㄒㄧㄚˋ ㄨˇ`, p: `xiàwǔ`, g: `afternoon` }] },
+      { r: 43, t: `自`, s: `自`, z: `ㄗˋ`, p: `zì`, alt: ``, rad: `自`, st: 6, ss: 6, m: `本身、自己；從、由（self; from, since）`, w: [{ t: `自己`, s: `自己`, z: `ㄗˋ ㄐㄧˇ`, p: `zìjǐ`, g: `oneself` }, { t: `自然`, s: `自然`, z: `ㄗˋ ㄖㄢˊ`, p: `zìrán`, g: `nature / natural` }] },
+      { r: 44, t: `之`, s: `之`, z: `ㄓ`, p: `zhī`, alt: ``, rad: `丿`, st: 3, ss: 3, m: `文言助詞「的」、代名詞「他／它」（of; it/him/her）`, w: [{ t: `之前`, s: `之前`, z: `ㄓ ㄑㄧㄢˊ`, p: `zhīqián`, g: `before` }, { t: `之中`, s: `之中`, z: `ㄓ ㄓㄨㄥ`, p: `zhīzhōng`, g: `within / among` }] },
+      { r: 45, t: `年`, s: `年`, z: `ㄋㄧㄢˊ`, p: `nián`, alt: ``, rad: `干`, st: 6, ss: 6, m: `歲月、年分、年紀（year, age）`, w: [{ t: `今年`, s: `今年`, z: `ㄐㄧㄣ ㄋㄧㄢˊ`, p: `jīnnián`, g: `this year` }, { t: `年輕`, s: `年轻`, z: `ㄋㄧㄢˊ ㄑㄧㄥ`, p: `niánqīng`, g: `young` }] },
+      { r: 46, t: `過`, s: `过`, z: `ㄍㄨㄛˋ`, p: `guò`, alt: `動態助詞常讀輕聲 ˙ㄍㄨㄛ (guo)`, rad: `辵`, st: 12, ss: 6, m: `經過、度過、曾經（to pass, cross; experienced particle）`, w: [{ t: `過去`, s: `过去`, z: `ㄍㄨㄛˋ ㄑㄩˋ`, p: `guòqù`, g: `past` }, { t: `看過`, s: `看过`, z: `ㄎㄢˋ ㄍㄨㄛˋ`, p: `kànguò`, g: `have seen` }] },
+      { r: 47, t: `發`, s: `发`, z: `ㄈㄚ`, p: `fā`, alt: `「頭髮」繁體寫作「髮」(ㄈㄚˇ)`, rad: `癶`, st: 12, ss: 5, m: `發出、送出、產生、發現（to send out, issue, develop）`, w: [{ t: `發現`, s: `发现`, z: `ㄈㄚ ㄒㄧㄢˋ`, p: `fāxiàn`, g: `to discover` }, { t: `發生`, s: `发生`, z: `ㄈㄚ ㄕㄥ`, p: `fāshēng`, g: `to happen` }] },
+      { r: 48, t: `後`, s: `后`, z: `ㄏㄡˋ`, p: `hòu`, alt: ``, rad: `彳`, st: 9, ss: 6, m: `時間或空間在背後、未來（back, behind, after, later）`, w: [{ t: `後來`, s: `后来`, z: `ㄏㄡˋ ㄌㄞˊ`, p: `hòulái`, g: `later / afterward` }, { t: `以後`, s: `以后`, z: `ㄧˇ ㄏㄡˋ`, p: `yǐhòu`, g: `afterwards` }] },
+      { r: 49, t: `作`, s: `作`, z: `ㄗㄨㄛˋ`, p: `zuò`, alt: ``, rad: `人`, st: 7, ss: 7, m: `從事、寫作、當作（to do, make, write, act as）`, w: [{ t: `工作`, s: `工作`, z: `ㄍㄨㄥ ㄗㄨㄛˋ`, p: `gōngzuò`, g: `work / job` }, { t: `作品`, s: `作品`, z: `ㄗㄨㄛˋ ㄆㄧㄣˇ`, p: `zuòpǐn`, g: `works / creation` }] },
+      { r: 50, t: `裡`, s: `里`, z: `ㄌㄧˇ`, p: `lǐ`, alt: `簡體以「里」兼表裡外與里程`, rad: `衣`, st: 13, ss: 7, m: `內部、裡面（inside, within, interior）`, w: [{ t: `裡面`, s: `里面`, z: `ㄌㄧˇ ㄇㄧㄢˋ`, p: `lǐmiàn`, g: `inside` }, { t: `哪裡`, s: `哪里`, z: `ㄋㄚˇ ㄌㄧˇ`, p: `nǎlǐ`, g: `where` }] },
+
+      // 51-100
+      { r: 51, t: `用`, s: `用`, z: `ㄩㄥˋ`, p: `yòng`, alt: ``, rad: `用`, st: 5, ss: 5, m: `使用、花費、效用（to use, apply; usefulness）`, w: [{ t: `使用`, s: `使用`, z: `ㄕˇ ㄩㄥˋ`, p: `shǐyòng`, g: `to use` }, { t: `有用`, s: `有用`, z: `ㄧㄡˇ ㄩㄥˋ`, p: `yǒuyòng`, g: `useful` }] },
+      { r: 52, t: `道`, s: `道`, z: `ㄉㄠˋ`, p: `dào`, alt: ``, rad: `辵`, st: 12, ss: 12, m: `道路、道理、說、方法（road, way, principle; to say）`, w: [{ t: `知道`, s: `知道`, z: `ㄓ ㄉㄠˋ`, p: `zhīdào`, g: `to know` }, { t: `道理`, s: `道理`, z: `ㄉㄠˋ ㄌㄧˇ`, p: `dàolǐ`, g: `reason / principle` }] },
+      { r: 53, t: `行`, s: `行`, z: `ㄒㄧㄥˊ`, p: `xíng`, alt: `另讀 ㄏㄤˊ (銀行、一行)`, rad: `行`, st: 6, ss: 6, m: `走路、實行、可以（to walk, do; okay; row/profession）`, w: [{ t: `進行`, s: `进行`, z: `ㄐㄧㄣˋ ㄒㄧㄥˊ`, p: `jìnxíng`, g: `to carry out` }, { t: `銀行`, s: `银行`, z: `ㄧㄣˊ ㄏㄤˊ`, p: `yínháng`, g: `bank` }] },
+      { r: 54, t: `所`, s: `所`, z: `ㄙㄨㄛˇ`, p: `suǒ`, alt: ``, rad: `戶`, st: 8, ss: 8, m: `處所、機構；結構助詞（place, office; that which）`, w: [{ t: `所以`, s: `所以`, z: `ㄙㄨㄛˇ ㄧˇ`, p: `suǒyǐ`, g: `so / therefore` }, { t: `所有`, s: `所有`, z: `ㄙㄨㄛˇ ㄧㄡˇ`, p: `suǒyǒu`, g: `all / every` }] },
+      { r: 55, t: `然`, s: `然`, z: `ㄖㄢˊ`, p: `rán`, alt: ``, rad: `火`, st: 12, ss: 12, m: `如此、對、詞尾（so, thus, certainly）`, w: [{ t: `然後`, s: `然后`, z: `ㄖㄢˊ ㄏㄡˋ`, p: `ránhòu`, g: `then / after that` }, { t: `當然`, s: `当然`, z: `ㄉㄤ ㄖㄢˊ`, p: `dāngrán`, g: `of course` }] },
+      { r: 56, t: `家`, s: `家`, z: `ㄐㄧㄚ`, p: `jiā`, alt: ``, rad: `宀`, st: 10, ss: 10, m: `家庭、住所、專家（home, family; specialist）`, w: [{ t: `大家`, s: `大家`, z: `ㄉㄚˋ ㄐㄧㄚ`, p: `dàjiā`, g: `everyone` }, { t: `家庭`, s: `家庭`, z: `ㄐㄧㄚ ㄊㄧㄥˊ`, p: `jiātíng`, g: `family` }] },
+      { r: 57, t: `種`, s: `种`, z: `ㄓㄨㄥˇ`, p: `zhǒng`, alt: `動詞「種植」讀 ㄓㄨㄥˋ (zhòng)`, rad: `禾`, st: 14, ss: 9, m: `種類、種子；栽種（kind, type, seed; to plant）`, w: [{ t: `各種`, s: `各种`, z: `ㄍㄜˋ ㄓㄨㄥˇ`, p: `gèzhǒng`, g: `all kinds of` }, { t: `種子`, s: `种子`, z: `ㄓㄨㄥˇ ㄗˇ`, p: `zhǒngzǐ`, g: `seed` }] },
+      { r: 58, t: `事`, s: `事`, z: `ㄕˋ`, p: `shì`, alt: ``, rad: `亅`, st: 8, ss: 8, m: `事情、事務、工作（matter, affair, thing, event）`, w: [{ t: `事情`, s: `事情`, z: `ㄕˋ ㄑㄧㄥˊ`, p: `shìqíng`, g: `matter / thing` }, { t: `故事`, s: `故事`, z: `ㄍㄨˋ ㄕˋ`, p: `gùshì`, g: `story` }] },
+      { r: 59, t: `成`, s: `成`, z: `ㄔㄥˊ`, p: `chéng`, alt: ``, rad: `戈`, st: 7, ss: 6, m: `完成、變成、成功（to become, accomplish, succeed）`, w: [{ t: `成功`, s: `成功`, z: `ㄔㄥˊ ㄍㄨㄥ`, p: `chénggōng`, g: `success` }, { t: `成為`, s: `成为`, z: `ㄔㄥˊ ㄨㄟˊ`, p: `chéngwéi`, g: `to become` }] },
+      { r: 60, t: `方`, s: `方`, z: `ㄈㄤ`, p: `fāng`, alt: ``, rad: `方`, st: 4, ss: 4, m: `方向、方法、四方、地方（direction, square, method）`, w: [{ t: `方法`, s: `方法`, z: `ㄈㄤ ㄈㄚˇ`, p: `fāngfǎ`, g: `method / way` }, { t: `方便`, s: `方便`, z: `ㄈㄤ ㄅㄧㄢˋ`, p: `fāngbiàn`, g: `convenient` }] },
+      { r: 61, t: `多`, s: `多`, z: `ㄉㄨㄛ`, p: `duō`, alt: ``, rad: `夕`, st: 6, ss: 6, m: `數量大、超出、程度深（many, much, more）`, w: [{ t: `很多`, s: `很多`, z: `ㄏㄣˇ ㄉㄨㄛ`, p: `hěnduō`, g: `many / a lot` }, { t: `多少`, s: `多少`, z: `ㄉㄨㄛ ㄕㄠˇ`, p: `duōshǎo`, g: `how much / many` }] },
+      { r: 62, t: `經`, s: `经`, z: `ㄐㄧㄥ`, p: `jīng`, alt: ``, rad: `糸`, st: 13, ss: 8, m: `經過、常態、典籍、經營（to pass through; classic; manage）`, w: [{ t: `已經`, s: `已经`, z: `ㄧˇ ㄐㄧㄥ`, p: `yǐjīng`, g: `already` }, { t: `經常`, s: `经常`, z: `ㄐㄧㄥ ㄔㄤˊ`, p: `jīngcháng`, g: `often` }] },
+      { r: 63, t: `麼`, s: `么`, z: `ㄇㄜ˙`, p: `me`, alt: ``, rad: `麻`, st: 14, ss: 3, m: `疑問或指示詞尾（interrogative/indefinite suffix）`, w: [{ t: `什麼`, s: `什么`, z: `ㄕㄣˊ ㄇㄜ˙`, p: `shénme`, g: `what` }, { t: `怎麼`, s: `怎么`, z: `ㄗㄣˇ ㄇㄜ˙`, p: `zěnme`, g: `how` }] },
+      { r: 64, t: `去`, s: `去`, z: `ㄑㄩˋ`, p: `qù`, alt: ``, rad: `厶`, st: 5, ss: 5, m: `前往、離開、過去（to go, leave; past）`, w: [{ t: `過去`, s: `过去`, z: `ㄍㄨㄛˋ ㄑㄩˋ`, p: `guòqù`, g: `past / go over` }, { t: `回去`, s: `回去`, z: `ㄏㄨㄟˊ ㄑㄩˋ`, p: `huíqù`, g: `to go back` }] },
+      { r: 65, t: `法`, s: `法`, z: `ㄈㄚˇ`, p: `fǎ`, alt: ``, rad: `水`, st: 8, ss: 8, m: `方法、法律、規則（law, method, way）`, w: [{ t: `方法`, s: `方法`, z: `ㄈㄤ ㄈㄚˇ`, p: `fāngfǎ`, g: `method` }, { t: `辦法`, s: `办法`, z: `ㄅㄢˋ ㄈㄚˇ`, p: `bànfǎ`, g: `way / solution` }] },
+      { r: 66, t: `學`, s: `学`, z: `ㄒㄩㄝˊ`, p: `xué`, alt: ``, rad: `子`, st: 16, ss: 8, m: `學習、研究、知識領域（to learn, study; school, science）`, w: [{ t: `學習`, s: `学习`, z: `ㄒㄩㄝˊ ㄒㄧˊ`, p: `xuéxí`, g: `to study` }, { t: `學校`, s: `学校`, z: `ㄒㄩㄝˊ ㄒㄧㄠˋ`, p: `xuéxiào`, g: `school` }] },
+      { r: 67, t: `如`, s: `如`, z: `ㄖㄨˊ`, p: `rú`, alt: ``, rad: `女`, st: 6, ss: 6, m: `好像、依照、假設（like, as; if）`, w: [{ t: `如果`, s: `如果`, z: `ㄖㄨˊ ㄍㄨㄛˇ`, p: `rúguǒ`, g: `if` }, { t: `例如`, s: `例如`, z: `ㄌㄧˋ ㄖㄨˊ`, p: `lìrú`, g: `for example` }] },
+      { r: 68, t: `都`, s: `都`, z: `ㄉㄡ`, p: `dōu`, alt: `另讀 ㄉㄨ (都市、首都)`, rad: `邑`, st: 12, ss: 10, m: `全部、皆；大城市（all, both; capital/metropolis）`, w: [{ t: `都是`, s: `都是`, z: `ㄉㄡ ㄕˋ`, p: `dōushì`, g: `all are` }, { t: `都市`, s: `都市`, z: `ㄉㄨ ㄕˋ`, p: `dūshì`, g: `city / metropolis` }] },
+      { r: 69, t: `同`, s: `同`, z: `ㄊㄨㄥˊ`, p: `tóng`, alt: ``, rad: `口`, st: 6, ss: 6, m: `一樣、共同、一起（same, similar, together）`, w: [{ t: `同學`, s: `同学`, z: `ㄊㄨㄥˊ ㄒㄩㄝˊ`, p: `tóngxué`, g: `classmate` }, { t: `不同`, s: `不同`, z: `ㄅㄨˋ ㄊㄨㄥˊ`, p: `bùtóng`, g: `different` }] },
+      { r: 70, t: `現`, s: `现`, z: `ㄒㄧㄢˋ`, p: `xiàn`, alt: ``, rad: `玉`, st: 11, ss: 8, m: `顯露、此刻、現存（to appear; present, current）`, w: [{ t: `現在`, s: `现在`, z: `ㄒㄧㄢˋ ㄗㄞˋ`, p: `xiànzài`, g: `now` }, { t: `發現`, s: `发现`, z: `ㄈㄚ ㄒㄧㄢˋ`, p: `fāxiàn`, g: `to discover` }] },
+      { r: 71, t: `當`, s: `当`, z: `ㄉㄤ`, p: `dāng`, alt: `另讀 ㄉㄤˋ (適當、當作)`, rad: `田`, st: 13, ss: 6, m: `擔任、正在、應當；適宜（to serve as, at the time; ought; proper）`, w: [{ t: `當然`, s: `当然`, z: `ㄉㄤ ㄖㄢˊ`, p: `dāngrán`, g: `of course` }, { t: `當時`, s: `当时`, z: `ㄉㄤ ㄕˊ`, p: `dāngshí`, g: `at that time` }] },
+      { r: 72, t: `沒`, s: `没`, z: `ㄇㄟˊ`, p: `méi`, alt: `另讀 ㄇㄛˋ (沉沒、沒收)`, rad: `水`, st: 7, ss: 7, m: `無、未曾（not have, did not）`, w: [{ t: `沒有`, s: `没有`, z: `ㄇㄟˊ ㄧㄡˇ`, p: `méiyǒu`, g: `not have` }, { t: `沒關係`, s: `没关系`, z: `ㄇㄟˊ ㄍㄨㄢ ㄒㄧˋ`, p: `méiguānxi`, g: `it doesn't matter` }] },
+      { r: 73, t: `動`, s: `动`, z: `ㄉㄨㄥˋ`, p: `dòng`, alt: ``, rad: `力`, st: 11, ss: 6, m: `移動、改變、動作（to move, act; motion）`, w: [{ t: `運動`, s: `运动`, z: `ㄩㄣˋ ㄉㄨㄥˋ`, p: `yùndòng`, g: `exercise / sport` }, { t: `動物`, s: `动物`, z: `ㄉㄨㄥˋ ㄨˋ`, p: `dòngwù`, g: `animal` }] },
+      { r: 74, t: `面`, s: `面`, z: `ㄇㄧㄢˋ`, p: `miàn`, alt: ``, rad: `面`, st: 9, ss: 9, m: `臉孔、表面、方位、見面（face, surface, side; to meet）`, w: [{ t: `前面`, s: `前面`, z: `ㄑㄧㄢˊ ㄇㄧㄢˋ`, p: `qiánmiàn`, g: `in front` }, { t: `見面`, s: `见面`, z: `ㄐㄧㄢˋ ㄇㄧㄢˋ`, p: `jiànmiàn`, g: `to meet` }] },
+      { r: 75, t: `起`, s: `起`, z: `ㄑㄧˇ`, p: `qǐ`, alt: ``, rad: `走`, st: 10, ss: 10, m: `站起、開始、向上（to rise, get up, start）`, w: [{ t: `起來`, s: `起来`, z: `ㄑㄧˇ ㄌㄞˊ`, p: `qǐlái`, g: `to get up` }, { t: `一起`, s: `一起`, z: `ㄧˋ ㄑㄧˇ`, p: `yìqǐ`, g: `together` }] },
+      { r: 76, t: `看`, s: `看`, z: `ㄎㄢˋ`, p: `kàn`, alt: `「看守」讀 ㄎㄢ (kān)`, rad: `目`, st: 9, ss: 9, m: `注視、閱讀、探望、認為（to look, watch, read, visit）`, w: [{ t: `看見`, s: `看见`, z: `ㄎㄢˋ ㄐㄧㄢˋ`, p: `kànjiàn`, g: `to see` }, { t: `看書`, s: `看书`, z: `ㄎㄢˋ ㄕㄨ`, p: `kànshū`, g: `to read a book` }] },
+      { r: 77, t: `定`, s: `定`, z: `ㄉㄧㄥˋ`, p: `dìng`, alt: ``, rad: `宀`, st: 8, ss: 8, m: `穩定、決定、約定、必定（to decide, fix; stable; definitely）`, w: [{ t: `決定`, s: `决定`, z: `ㄐㄩㄝˊ ㄉㄧㄥˋ`, p: `juédìng`, g: `to decide` }, { t: `一定`, s: `一定`, z: `ㄧˊ ㄉㄧㄥˋ`, p: `yídìng`, g: `certainly` }] },
+      { r: 78, t: `天`, s: `天`, z: `ㄊㄧㄢ`, p: `tiān`, alt: ``, rad: `大`, st: 4, ss: 4, m: `天空、白晝、日期、自然（sky, day, heaven, weather）`, w: [{ t: `今天`, s: `今天`, z: `ㄐㄧㄣ ㄊㄧㄢ`, p: `jīntiān`, g: `today` }, { t: `天氣`, s: `天气`, z: `ㄊㄧㄢ ㄑㄧˋ`, p: `tiānqì`, g: `weather` }] },
+      { r: 79, t: `分`, s: `分`, z: `ㄈㄣ`, p: `fēn`, alt: `另讀 ㄈㄣˋ (部分、身分)`, rad: `刀`, st: 4, ss: 4, m: `區分、拆開、分鐘、分數（to divide, separate; minute; point）`, w: [{ t: `分鐘`, s: `分钟`, z: `ㄈㄣ ㄓㄨㄥ`, p: `fēnzhōng`, g: `minute` }, { t: `部分`, s: `部分`, z: `ㄅㄨˋ ㄈㄣˋ`, p: `bùfèn`, g: `part / section` }] },
+      { r: 80, t: `還`, s: `还`, z: `ㄏㄞˊ`, p: `hái`, alt: `另讀 ㄏㄨㄢˊ (歸還、還原)`, rad: `辵`, st: 16, ss: 7, m: `仍然、尚且、更；歸回（still, yet, also; to return）`, w: [{ t: `還是`, s: `还是`, z: `ㄏㄞˊ ㄕˋ`, p: `háishì`, g: `still / or` }, { t: `還有`, s: `还有`, z: `ㄏㄞˊ ㄧㄡˇ`, p: `háiyǒu`, g: `also / in addition` }] },
+      { r: 81, t: `進`, s: `进`, z: `ㄐㄧㄣˋ`, p: `jìn`, alt: ``, rad: `辵`, st: 11, ss: 7, m: `向前移動、入內、提升（to enter, advance, progress）`, w: [{ t: `進入`, s: `进入`, z: `ㄐㄧㄣˋ ㄖㄨˋ`, p: `jìnrù`, g: `to enter` }, { t: `進步`, s: `进步`, z: `ㄐㄧㄣˋ ㄅㄨˋ`, p: `jìnbù`, g: `progress` }] },
+      { r: 82, t: `好`, s: `好`, z: `ㄏㄠˇ`, p: `hǎo`, alt: `另讀 ㄏㄠˋ (愛好、好奇)`, rad: `女`, st: 6, ss: 6, m: `優良、友善、完成、很（good, well, fine; very）`, w: [{ t: `很好`, s: `很好`, z: `ㄏㄣˇ ㄏㄠˇ`, p: `hěnhǎo`, g: `very good` }, { t: `好像`, s: `好像`, z: `ㄏㄠˇ ㄒㄧㄤˋ`, p: `hǎoxiàng`, g: `to seem like` }] },
+      { r: 83, t: `小`, s: `小`, z: `ㄒㄧㄠˇ`, p: `xiǎo`, alt: ``, rad: `小`, st: 3, ss: 3, m: `體積小、年幼、微細（small, little, young）`, w: [{ t: `小時`, s: `小时`, z: `ㄒㄧㄠˇ ㄕˊ`, p: `xiǎoshí`, g: `hour` }, { t: `小心`, s: `小心`, z: `ㄒㄧㄠˇ ㄒㄧㄣ`, p: `xiǎoxīn`, g: `be careful` }] },
+      { r: 84, t: `部`, s: `部`, z: `ㄅㄨˋ`, p: `bù`, alt: ``, rad: `邑`, st: 11, ss: 10, m: `整體中的區分、部門、量詞（part, section, department）`, w: [{ t: `部分`, s: `部分`, z: `ㄅㄨˋ ㄈㄣˋ`, p: `bùfèn`, g: `part` }, { t: `全部`, s: `全部`, z: `ㄑㄩㄢˊ ㄅㄨˋ`, p: `quánbù`, g: `entire / all` }] },
+      { r: 85, t: `其`, s: `其`, z: `ㄑㄧˊ`, p: `qí`, alt: ``, rad: `八`, st: 8, ss: 8, m: `代名詞「他、那、其中」（his, her, its, that, such）`, w: [{ t: `其實`, s: `其实`, z: `ㄑㄧˊ ㄕˊ`, p: `qíshí`, g: `actually` }, { t: `其他`, s: `其他`, z: `ㄑㄧˊ ㄊㄚ`, p: `qítā`, g: `other` }] },
+      { r: 86, t: `些`, s: `些`, z: `ㄒㄧㄝ`, p: `xiē`, alt: ``, rad: `二`, st: 8, ss: 8, m: `少量、不定數（some, a few, a little）`, w: [{ t: `這些`, s: `这些`, z: `ㄓㄜˋ ㄒㄧㄝ`, p: `zhèxiē`, g: `these` }, { t: `一些`, s: `一些`, z: `ㄧˋ ㄒㄧㄝ`, p: `yìxiē`, g: `some` }] },
+      { r: 87, t: `主`, s: `主`, z: `ㄓㄨˇ`, p: `zhǔ`, alt: ``, rad: `丶`, st: 5, ss: 5, m: `核心、掌管者、主要（main, primary; owner, host）`, w: [{ t: `主要`, s: `主要`, z: `ㄓㄨˇ ㄧㄠˋ`, p: `zhǔyào`, g: `main / primary` }, { t: `主人`, s: `主人`, z: `ㄓㄨˇ ㄖㄣˊ`, p: `zhǔrén`, g: `host / master` }] },
+      { r: 88, t: `樣`, s: `样`, z: `ㄧㄤˋ`, p: `yàng`, alt: ``, rad: `木`, st: 15, ss: 10, m: `形狀、款式、種類（appearance, manner, kind）`, w: [{ t: `一樣`, s: `一样`, z: `ㄧˊ ㄧㄤˋ`, p: `yíyàng`, g: `same` }, { t: `這樣`, s: `这样`, z: `ㄓㄜˋ ㄧㄤˋ`, p: `zhèyàng`, g: `like this` }] },
+      { r: 89, t: `理`, s: `理`, z: `ㄌㄧˇ`, p: `lǐ`, alt: ``, rad: `玉`, st: 11, ss: 11, m: `道理、條理、整治、照管（reason, logic; to manage）`, w: [{ t: `理解`, s: `理解`, z: `ㄌㄧˇ ㄐㄧㄝˇ`, p: `lǐjiě`, g: `to understand` }, { t: `管理`, s: `管理`, z: `ㄍㄨㄢˇ ㄌㄧˇ`, p: `guǎnlǐ`, g: `to manage` }] },
+      { r: 90, t: `心`, s: `心`, z: `ㄒㄧㄣ`, p: `xīn`, alt: ``, rad: `心`, st: 4, ss: 4, m: `心臟、思想情感、中心（heart, mind, feeling, center）`, w: [{ t: `心情`, s: `心情`, z: `ㄒㄧㄣ ㄑㄧㄥˊ`, p: `xīnqíng`, g: `mood` }, { t: `開心`, s: `开心`, z: `ㄎㄞ ㄒㄧㄣ`, p: `kāixīn`, g: `happy` }] },
+      { r: 91, t: `她`, s: `她`, z: `ㄊㄚ`, p: `tā`, alt: ``, rad: `女`, st: 6, ss: 6, m: `女性第三人稱代名詞（she, her）`, w: [{ t: `她們`, s: `她们`, z: `ㄊㄚ ㄇㄣ˙`, p: `tāmen`, g: `they (female)` }, { t: `她的`, s: `她的`, z: `ㄊㄚ ㄉㄜ˙`, p: `tā de`, g: `her / hers` }] },
+      { r: 92, t: `本`, s: `本`, z: `ㄅㄣˇ`, p: `běn`, alt: ``, rad: `木`, st: 5, ss: 5, m: `根源、原本、書冊量詞（root, origin, original; book measure）`, w: [{ t: `本來`, s: `本来`, z: `ㄅㄣˇ ㄌㄞˊ`, p: `běnlái`, g: `originally` }, { t: `書本`, s: `书本`, z: `ㄕㄨ ㄅㄣˇ`, p: `shūběn`, g: `books` }] },
+      { r: 93, t: `前`, s: `前`, z: `ㄑㄧㄢˊ`, p: `qián`, alt: ``, rad: `刀`, st: 9, ss: 9, m: `空間前方、時間較早、前進（front, ahead, before, former）`, w: [{ t: `前面`, s: `前面`, z: `ㄑㄧㄢˊ ㄇㄧㄢˋ`, p: `qiánmiàn`, g: `in front` }, { t: `以前`, s: `以前`, z: `ㄧˇ ㄑㄧㄢˊ`, p: `yǐqián`, g: `before` }] },
+      { r: 94, t: `開`, s: `开`, z: `ㄎㄞ`, p: `kāi`, alt: ``, rad: `門`, st: 12, ss: 4, m: `打開、展開、啟動、駕駛（to open, start, turn on, drive）`, w: [{ t: `開始`, s: `开始`, z: `ㄎㄞ ㄕˇ`, p: `kāishǐ`, g: `to begin` }, { t: `打開`, s: `打开`, z: `ㄉㄚˇ ㄎㄞ`, p: `dǎkāi`, g: `to open` }] },
+      { r: 95, t: `但`, s: `但`, z: `ㄉㄢˋ`, p: `dàn`, alt: ``, rad: `人`, st: 7, ss: 7, m: `轉折連詞「可是」、僅僅（but, however, only）`, w: [{ t: `但是`, s: `但是`, z: `ㄉㄢˋ ㄕˋ`, p: `dànshì`, g: `but` }, { t: `不但`, s: `不但`, z: `ㄅㄨˊ ㄉㄢˋ`, p: `búdàn`, g: `not only` }] },
+      { r: 96, t: `因`, s: `因`, z: `ㄧㄣ`, p: `yīn`, alt: ``, rad: `囗`, st: 6, ss: 6, m: `緣由、依據、因為（cause, reason; because of）`, w: [{ t: `因為`, s: `因为`, z: `ㄧㄣ ㄨㄟˋ`, p: `yīnwèi`, g: `because` }, { t: `原因`, s: `原因`, z: `ㄩㄢˊ ㄧㄣ`, p: `yuányīn`, g: `reason / cause` }] },
+      { r: 97, t: `只`, s: `只`, z: `ㄓˇ`, p: `zhǐ`, alt: `作量詞「一隻」在簡體寫作「只」(ㄓ / zhī)`, rad: `口`, st: 5, ss: 5, m: `僅僅、唯有（only, merely, just）`, w: [{ t: `只要`, s: `只要`, z: `ㄓˇ ㄧㄠˋ`, p: `zhǐyào`, g: `as long as` }, { t: `只是`, s: `只是`, z: `ㄓˇ ㄕˋ`, p: `zhǐshì`, g: `merely / just` }] },
+      { r: 98, t: `從`, s: `从`, z: `ㄘㄨㄥˊ`, p: `cóng`, alt: ``, rad: `彳`, st: 11, ss: 4, m: `由、自；跟隨、順從（from, since; to follow）`, w: [{ t: `從來`, s: `从来`, z: `ㄘㄨㄥˊ ㄌㄞˊ`, p: `cónglái`, g: `always / never (neg.)` }, { t: `從前`, s: `从前`, z: `ㄘㄨㄥˊ ㄑㄧㄢˊ`, p: `cóngqián`, g: `once upon a time` }] },
+      { r: 99, t: `想`, s: `想`, z: `ㄒㄧㄤˇ`, p: `xiǎng`, alt: ``, rad: `心`, st: 13, ss: 13, m: `思索、打算、希望、懷念（to think, want, miss）`, w: [{ t: `想法`, s: `想法`, z: `ㄒㄧㄤˇ ㄈㄚˇ`, p: `xiǎngfǎ`, g: `idea / thought` }, { t: `想要`, s: `想要`, z: `ㄒㄧㄤˇ ㄧㄠˋ`, p: `xiǎngyào`, g: `to want` }] },
+      { r: 100, t: `實`, s: `实`, z: `ㄕˊ`, p: `shí`, alt: ``, rad: `宀`, st: 14, ss: 8, m: `真實、充實、果實、確實（real, true, solid; fruit）`, w: [{ t: `其實`, s: `其实`, z: `ㄑㄧˊ ㄕˊ`, p: `qíshí`, g: `actually` }, { t: `實在`, s: `实在`, z: `ㄕˊ ㄗㄞˋ`, p: `shízài`, g: `really / honest` }] }
+    ];
+
+    // =========================================================================
+    // 2. Composable Stroke-Order Engine (Taiwan MOE Standard Stroke Order)
+    // Coordinates live in [0, 100] x [0, 100].
+    // =========================================================================
+    function scalePath(d, x1, y1, x2, y2) {
+      const w = x2 - x1;
+      const h = y2 - y1;
+      const tokens = d.match(/[A-Za-z]|-?\d+(\.\d+)?/g) || [];
+      let out = [];
+      let axis = 0; // 0 = x, 1 = y
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i];
+        if (/^[A-Za-z]$/.test(tok)) {
+          out.push(tok);
+          axis = 0;
+        } else {
+          const val = parseFloat(tok);
+          const mapped = axis === 0 ? (x1 + (val / 100) * w) : (y1 + (val / 100) * h);
+          out.push(mapped.toFixed(1));
+          axis = 1 - axis;
+        }
+      }
+      return out.join(' ');
+    }
+
+    function box(comp, x1, y1, x2, y2) {
+      return comp.map(([d, name]) => [scalePath(d, x1, y1, x2, y2), name]);
+    }
+
+    // Reusable radicals & components in [0..100, 0..100]
+    const C = {
+      renPang: [
+        [`M72,8 Q50,38 14,60`, `撇`],
+        [`M56,36 L56,95`, `豎`]
+      ],
+      shuangRen: [
+        [`M74,8 Q48,28 18,40`, `撇`],
+        [`M78,34 Q48,54 14,68`, `撇`],
+        [`M54,50 L54,95`, `豎`]
+      ],
+      shuiPang: [
+        [`M34,12 L68,26`, `點`],
+        [`M22,40 L58,54`, `點`],
+        [`M26,88 L68,60`, `提`]
+      ],
+      tuPang: [
+        [`M14,42 L86,42`, `橫`],
+        [`M50,10 L50,82`, `豎`],
+        [`M14,88 L88,72`, `提`]
+      ],
+      nuPang: [
+        [`M54,10 Q44,44 26,64 L82,84`, `撇點`],
+        [`M82,36 Q66,70 20,90`, `撇`],
+        [`M8,46 L94,38`, `提`]
+      ],
+      kou: [
+        [`M16,20 L16,86`, `豎`],
+        [`M16,20 L84,20 L82,82`, `橫折`],
+        [`M18,82 L82,82`, `橫`]
+      ],
+      ri: [
+        [`M18,14 L18,88`, `豎`],
+        [`M18,14 L82,14 L82,88`, `橫折`],
+        [`M20,50 L80,50`, `橫`],
+        [`M20,86 L80,86`, `橫`]
+      ],
+      yue: [
+        [`M26,12 Q26,64 14,90`, `撇`],
+        [`M26,12 L80,12 L80,88 L66,78`, `橫折鉤`],
+        [`M26,40 L78,40`, `橫`],
+        [`M26,64 L78,64`, `橫`]
+      ],
+      mu: [
+        [`M12,34 L88,34`, `橫`],
+        [`M50,8 L50,94`, `豎`],
+        [`M50,34 Q34,62 12,80`, `撇`],
+        [`M52,36 Q68,62 90,80`, `捺`]
+      ],
+      muPang: [
+        [`M12,34 L88,34`, `橫`],
+        [`M54,8 L54,94`, `豎`],
+        [`M54,34 Q36,60 12,78`, `撇`],
+        [`M58,46 L82,62`, `點`]
+      ],
+      yan: [
+        [`M42,8 L56,18`, `點`],
+        [`M12,26 L88,26`, `橫`],
+        [`M24,40 L76,40`, `橫`],
+        [`M24,54 L76,54`, `橫`],
+        [`M24,68 L24,92`, `豎`],
+        [`M24,68 L76,68 L74,90`, `橫折`],
+        [`M26,90 L74,90`, `橫`]
+      ],
+      yanSimp: [
+        [`M36,10 L58,24`, `點`],
+        [`M16,42 L56,42 L56,88 L78,68`, `橫折提`]
+      ],
+      chuo: [
+        [`M14,16 L28,28`, `點`],
+        [`M10,48 L30,48 L22,62 L32,68 L20,82`, `橫折折撇`],
+        [`M12,84 Q42,80 92,90`, `捺`]
+      ],
+      xin: [
+        [`M18,52 Q14,72 8,82`, `點`],
+        [`M34,42 Q38,88 76,84 L80,68`, `臥鉤`],
+        [`M48,26 L58,42`, `點`],
+        [`M78,34 L92,50`, `點`]
+      ],
+      zi: [
+        [`M18,16 L80,16 L50,38`, `橫撇`],
+        [`M50,38 Q56,66 48,92 L34,82`, `豎鉤`],
+        [`M10,54 L90,54`, `橫`]
+      ],
+      ye: [
+        [`M12,48 L88,28 L82,64 L68,56`, `橫折鉤`],
+        [`M54,10 L54,74`, `豎`],
+        [`M28,24 L28,82 Q28,90 88,88 L90,74`, `豎彎鉤`]
+      ],
+      cun: [
+        [`M12,38 L88,38`, `橫`],
+        [`M64,10 L64,90 L48,80`, `豎鉤`],
+        [`M28,54 L42,68`, `點`]
+      ],
+      si: [
+        [`M20,24 L80,24`, `橫`],
+        [`M50,8 L50,42`, `豎`],
+        [`M10,42 L90,42`, `橫`],
+        [`M18,62 L84,62`, `橫`],
+        [`M66,44 L66,92 L50,82`, `豎鉤`],
+        [`M28,70 L42,82`, `點`]
+      ],
+      yi: [
+        [`M22,18 L22,74 L46,58`, `豎提`],
+        [`M36,24 L48,40`, `點`],
+        [`M74,14 Q68,62 24,88`, `撇`],
+        [`M66,64 L88,88`, `點`]
+      ],
+      bai: [
+        [`M52,8 Q46,18 38,24`, `撇`],
+        [`M20,26 L20,88`, `豎`],
+        [`M20,26 L80,26 L80,88`, `橫折`],
+        [`M22,56 L78,56`, `橫`],
+        [`M22,86 L78,86`, `橫`]
+      ],
+      tian: [
+        [`M20,16 L20,86`, `豎`],
+        [`M20,16 L80,16 L80,86`, `橫折`],
+        [`M50,18 L50,84`, `豎`],
+        [`M22,50 L78,50`, `橫`],
+        [`M22,84 L78,84`, `橫`]
+      ],
+      erDuo: [
+        [`M24,18 L76,18 L54,44 Q82,58 64,74 L48,66`, `橫撇彎鉤`],
+        [`M24,18 L24,94`, `豎`]
+      ],
+      siPang: [
+        [`M54,10 Q40,26 24,38 L66,38`, `撇折`],
+        [`M74,24 Q52,48 22,64 L78,60`, `撇折`],
+        [`M68,50 L84,66`, `點`],
+        [`M22,74 L26,90`, `點`],
+        [`M46,72 L52,88`, `點`],
+        [`M72,70 L82,86`, `點`]
+      ],
+      siPangSimp: [
+        [`M54,10 Q38,28 20,40 L72,40`, `撇折`],
+        [`M74,24 Q46,52 18,68 L78,62`, `撇折`],
+        [`M16,88 L82,76`, `提`]
+      ],
+      men: [
+        [`M16,14 L16,90`, `豎`],
+        [`M16,14 L42,14 L42,46`, `橫折`],
+        [`M18,30 L40,30`, `橫`],
+        [`M18,46 L40,46`, `橫`],
+        [`M56,14 L56,46`, `豎`],
+        [`M56,14 L84,14 L84,90 L70,80`, `橫折鉤`],
+        [`M58,30 L82,30`, `橫`],
+        [`M58,46 L82,46`, `橫`]
+      ],
+      menSimp: [
+        [`M26,12 L42,26`, `點`],
+        [`M20,30 L20,90`, `豎`],
+        [`M38,18 L82,18 L82,90 L66,80`, `橫折鉤`]
+      ],
+      yuPang: [
+        [`M14,20 L86,20`, `橫`],
+        [`M18,50 L82,50`, `橫`],
+        [`M50,22 L50,82`, `豎`],
+        [`M12,88 L88,74`, `提`]
+      ],
+      hePang: [
+        [`M76,10 Q48,18 18,22`, `撇`],
+        [`M12,44 L88,44`, `橫`],
+        [`M52,20 L52,92`, `豎`],
+        [`M52,44 Q34,68 12,84`, `撇`],
+        [`M56,54 L82,70`, `點`]
+      ],
+      muEye: [
+        [`M24,14 L24,88`, `豎`],
+        [`M24,14 L76,14 L76,88`, `橫折`],
+        [`M26,38 L74,38`, `橫`],
+        [`M26,62 L74,62`, `橫`],
+        [`M26,86 L74,86`, `橫`]
+      ],
+      baoGai: [
+        [`M46,10 L54,22`, `點`],
+        [`M18,26 L12,44`, `點`],
+        [`M18,26 L88,26 L76,40`, `橫鉤`]
+      ],
+      liDao: [
+        [`M34,20 L34,68`, `豎`],
+        [`M74,10 L74,90 L56,80`, `豎鉤`]
+      ],
+      bei: [
+        [`M24,14 L24,68`, `豎`],
+        [`M24,14 L76,14 L76,68`, `橫折`],
+        [`M26,32 L74,32`, `橫`],
+        [`M26,50 L74,50`, `橫`],
+        [`M26,66 L74,66`, `橫`],
+        [`M40,72 Q26,84 14,90`, `撇`],
+        [`M60,72 L84,90`, `點`]
+      ],
+      weiTop: [
+        [`M34,10 L44,24`, `點`],
+        [`M64,12 Q44,54 14,84`, `撇`],
+        [`M22,28 L76,28 L70,48`, `橫折鉤`]
+      ]
+    };
+
+    // Custom & Composed Stroke Maps keyed by character glyph
+    const STROKE_MAP = {
+      '的': [...box(C.bai, 10, 18, 44, 82), [`M62,14 Q54,36 44,48`, `撇`], [`M54,34 L88,34 Q88,82 78,90 L66,80`, `橫折鉤`], [`M56,52 L68,66`, `點`]],
+      '一': [[`M12,50 L88,50`, `橫`]],
+      '是': [...box(C.ri, 26, 10, 74, 42), [`M12,50 L88,50`, `橫`], [`M50,50 L50,82`, `豎`], [`M50,66 L80,66`, `橫`], [`M32,60 Q24,78 14,90`, `撇`], [`M28,74 Q54,84 90,90`, `捺`]],
+      '不': [[`M14,22 L86,22`, `橫`], [`M52,22 Q36,52 12,72`, `撇`], [`M50,40 L50,90`, `豎`], [`M60,52 L88,74`, `點`]],
+      '了': [[`M22,20 L78,20 L48,44`, `橫撇`], [`M48,44 Q54,68 48,90 L34,78`, `豎鉤`]],
+      '在': [[`M16,28 L86,28`, `橫`], [`M50,10 Q38,48 12,70`, `撇`], [`M30,48 L30,90`, `豎`], ...box(C.tuPang.map(([d, n], idx) => idx === 2 ? [`M32,86 L90,86`, `橫`] : [d, n]), 34, 42, 92, 90)],
+      '人': [[`M50,14 Q42,58 14,88`, `撇`], [`M46,40 Q64,68 88,88`, `捺`]],
+      '有': [[`M14,28 L86,28`, `橫`], [`M50,10 Q38,48 12,70`, `撇`], ...box(C.yue, 34, 40, 80, 92)],
+      '我': [[`M44,16 Q28,24 14,28`, `撇`], [`M10,44 L90,44`, `橫`], [`M34,24 L34,88 L20,80`, `豎鉤`], [`M12,68 L48,54`, `提`], [`M56,12 Q58,64 88,90 L92,72`, `斜鉤`], [`M82,48 Q64,74 42,88`, `撇`], [`M72,18 L84,30`, `點`]],
+      '他': [...box(C.renPang, 8, 12, 34, 88), ...box(C.ye, 36, 15, 92, 86)],
+      '這': [...box(C.yan, 38, 12, 88, 76), ...box(C.chuo, 8, 16, 92, 88)],
+      '这': [[`M58,12 L68,24`, `點`], [`M38,30 L88,30`, `橫`], [`M74,30 Q62,56 40,72`, `撇`], [`M48,44 L82,70`, `點`], ...box(C.chuo, 8, 16, 92, 88)],
+      '個': [...box(C.renPang, 8, 12, 34, 88), [`M38,16 L38,88`, `豎`], [`M38,16 L88,16 L88,88`, `橫折`], [`M44,32 L82,32`, `橫`], [`M63,20 L63,46`, `豎`], [`M50,48 L50,74`, `豎`], [`M50,48 L76,48 L76,74`, `橫折`], [`M52,72 L74,72`, `橫`], [`M40,86 L86,86`, `橫`]],
+      '个': [[`M50,12 Q34,40 12,56`, `撇`], [`M50,12 Q66,40 88,56`, `捺`], [`M50,38 L50,92`, `豎`]],
+      '們': [...box(C.renPang, 8, 12, 32, 88), ...box(C.men, 36, 14, 92, 88)],
+      '们': [...box(C.renPang, 8, 12, 34, 88), ...box(C.menSimp, 38, 14, 92, 88)],
+      '中': [[`M20,30 L20,66`, `豎`], [`M20,30 L80,30 L80,64`, `橫折`], [`M22,64 L78,64`, `橫`], [`M50,10 L50,92`, `豎`]],
+      '來': [[`M16,24 L84,24`, `橫`], [`M36,34 Q26,48 16,56`, `撇`], [`M28,44 L38,54`, `點`], [`M76,34 Q66,48 56,56`, `撇`], [`M68,44 L80,54`, `點`], [`M50,10 L50,92`, `豎`], [`M50,52 Q34,74 12,86`, `撇`], [`M52,52 Q68,74 90,86`, `捺`]],
+      '来': [[`M20,24 L80,24`, `橫`], [`M26,34 L36,48`, `點`], [`M74,32 Q66,44 58,50`, `撇`], [`M14,54 L86,54`, `橫`], [`M50,10 L50,92`, `豎`], [`M50,54 Q34,74 12,88`, `撇`], [`M52,54 Q68,74 90,88`, `捺`]],
+      '上': [[`M50,14 L50,86`, `豎`], [`M50,46 L80,46`, `橫`], [`M14,86 L88,86`, `橫`]],
+      '大': [[`M14,38 L86,38`, `橫`], [`M50,12 Q48,60 14,88`, `撇`], [`M48,40 Q66,68 88,88`, `捺`]],
+      '為': [[`M24,14 L34,26`, `點`], [`M58,10 Q42,54 14,86`, `撇`], [`M20,28 L76,28 L70,46`, `橫折鉤`], [`M48,38 L58,48`, `點`], [`M30,52 L82,52 Q84,82 72,90 L58,82`, `橫折鉤`], [`M28,66 L34,78`, `點`], [`M40,64 L46,76`, `點`], [`M52,62 L58,74`, `點`], [`M64,62 L72,74`, `點`]],
+      '为': [[`M28,16 L40,30`, `點`], [`M56,12 Q42,56 14,86`, `撇`], [`M20,38 L80,38 Q82,80 68,88 L54,78`, `橫折鉤`], [`M50,56 L66,70`, `點`]],
+      '和': [...box(C.hePang, 8, 12, 54, 88), ...box(C.kou, 56, 30, 92, 74)],
+      '國': [[`M14,14 L14,88`, `豎`], [`M14,14 L86,14 L86,88`, `橫折`], [`M24,30 L76,30`, `橫`], [`M24,42 L24,64`, `豎`], [`M24,42 L48,42 L48,64`, `橫折`], [`M26,62 L46,62`, `橫`], [`M22,78 L50,68`, `提`], [`M56,22 Q60,64 78,80 L80,68`, `斜鉤`], [`M74,44 Q64,64 50,78`, `撇`], [`M66,18 L74,26`, `點`], [`M16,86 L84,86`, `橫`]],
+      '国': [[`M14,14 L14,88`, `豎`], [`M14,14 L86,14 L86,88`, `橫折`], ...box(C.yuPang.map(([d, n], i) => i === 3 ? [`M24,74 L76,74`, `橫`] : [d, n]), 22, 24, 78, 78), [`M62,58 L72,68`, `點`], [`M16,86 L84,86`, `橫`]],
+      '地': [...box(C.tuPang, 8, 16, 38, 86), ...box(C.ye, 40, 14, 92, 88)],
+      '到': [[`M14,20 L54,20`, `橫`], [`M34,20 L20,42 L50,38`, `撇折`], [`M44,30 L54,44`, `點`], [`M16,56 L52,56`, `橫`], [`M34,44 L34,76`, `豎`], [`M14,82 L54,70`, `提`], ...box(C.liDao, 54, 12, 92, 90)],
+      '以': [...box(C.yi, 10, 12, 90, 90)],
+      '說': [...box(C.yan, 8, 14, 42, 88), [`M52,16 L62,30`, `點`], [`M84,14 Q78,26 70,32`, `撇`], ...box(C.kou, 50, 34, 88, 60), [`M60,60 Q54,78 40,90`, `撇`], [`M72,60 L72,84 Q72,90 92,88 L92,76`, `豎彎鉤`]],
+      '说': [...box(C.yanSimp, 8, 14, 42, 88), [`M50,16 L60,30`, `點`], [`M84,14 Q78,26 70,32`, `撇`], ...box(C.kou, 48, 34, 88, 60), [`M60,60 Q54,78 40,90`, `撇`], [`M72,60 L72,84 Q72,90 92,88 L92,76`, `豎彎鉤`]],
+      '時': [...box(C.ri, 10, 20, 36, 80), ...box(C.si, 40, 10, 92, 90)],
+      '时': [...box(C.ri, 10, 20, 38, 80), ...box(C.cun, 42, 12, 92, 90)],
+      '要': [[`M18,16 L82,16`, `橫`], [`M20,28 L20,50`, `豎`], [`M20,28 L80,28 L80,50`, `橫折`], [`M40,18 L40,48`, `豎`], [`M60,18 L60,48`, `豎`], [`M22,48 L78,48`, `橫`], [`M48,50 Q40,68 28,76 L78,90`, `撇點`], [`M72,58 Q60,80 18,92`, `撇`], [`M10,66 L90,66`, `橫`]],
+      '就': [[`M26,10 L34,20`, `點`], [`M10,24 L50,24`, `橫`], ...box(C.kou, 16, 32, 44, 54), [`M30,54 L30,90 L20,82`, `豎鉤`], [`M20,62 Q16,74 10,82`, `撇`], [`M40,62 L48,74`, `點`], [`M52,34 L90,34`, `橫`], [`M70,12 Q68,66 44,90`, `撇`], [`M72,48 L72,82 Q72,90 92,88 L92,74`, `豎彎鉤`], [`M80,14 L88,26`, `點`]],
+      '出': [[`M50,12 L50,84`, `豎`], [`M24,26 L24,52 L76,52`, `豎折`], [`M76,24 L76,54`, `豎`], [`M20,64 L20,86 L82,86`, `豎折`], [`M82,62 L82,88`, `豎`]],
+      '會': [[`M50,10 Q30,30 10,42`, `撇`], [`M50,10 Q70,30 90,42`, `捺`], [`M30,34 L70,34`, `橫`], [`M22,44 L22,64`, `豎`], [`M22,44 L78,44 L78,64`, `橫折`], [`M50,46 L50,62`, `豎`], [`M34,50 L42,58`, `點`], [`M66,48 L58,58`, `撇`], [`M24,62 L76,62`, `橫`], ...box(C.ri, 26, 68, 74, 92)],
+      '会': [[`M50,12 Q30,34 10,48`, `撇`], [`M50,12 Q70,34 90,48`, `捺`], [`M28,44 L72,44`, `橫`], [`M18,60 L82,60`, `橫`], [`M46,60 L24,86 L74,80`, `撇折`], [`M66,70 L82,88`, `點`]],
+      '可': [[`M14,22 L88,22`, `橫`], ...box(C.kou, 22, 36, 56, 70), [`M74,22 L74,88 L56,78`, `豎鉤`]],
+      '也': [...box(C.ye, 10, 12, 90, 88)],
+      '你': [...box(C.renPang, 8, 12, 34, 88), [`M56,12 Q48,30 36,42`, `撇`], [`M50,28 L88,28 L76,44`, `橫鉤`], [`M64,30 L64,88 L50,78`, `豎鉤`], [`M48,50 Q42,66 34,76`, `撇`], [`M76,50 L90,74`, `點`]],
+      '對': [[`M24,14 L24,42`, `豎`], [`M34,14 L34,42`, `豎`], [`M12,24 L20,34`, `點`], [`M46,22 L38,34`, `撇`], [`M10,42 L50,42`, `橫`], [`M18,46 L42,64`, `點`], [`M42,46 L18,64`, `撇`], [`M12,62 L48,62`, `橫`], [`M14,74 L46,74`, `橫`], [`M30,62 L30,90`, `豎`], [`M12,90 L50,78`, `提`], ...box(C.cun, 54, 12, 92, 90)],
+      '对': [[`M14,26 L44,26 Q38,62 12,82`, `橫撇`], [`M18,40 L44,76`, `點`], ...box(C.cun, 50, 12, 92, 90)],
+      '生': [[`M32,18 Q24,38 14,50`, `撇`], [`M24,36 L82,36`, `橫`], [`M52,12 L52,86`, `豎`], [`M22,60 L80,60`, `橫`], [`M12,86 L88,86`, `橫`]],
+      '能': [[`M32,12 L16,32 L44,30`, `撇折`], [`M38,22 L48,36`, `點`], ...box(C.yue, 16, 40, 46, 90), [`M84,18 L60,30`, `撇`], [`M60,12 L60,42 Q60,48 86,46 L86,36`, `豎彎鉤`], [`M84,60 L60,72`, `撇`], [`M60,54 L60,84 Q60,90 88,88 L88,76`, `豎彎鉤`]],
+      '而': [[`M14,20 L86,20`, `橫`], [`M50,20 L42,40`, `撇`], [`M18,42 L18,86`, `豎`], [`M18,42 L82,42 L82,88 L68,78`, `橫折鉤`], [`M40,44 L40,84`, `豎`], [`M62,44 L62,84`, `豎`]],
+      '子': [...box(C.zi, 12, 14, 88, 88)],
+      '那': [[`M14,20 L50,20 L46,84 L32,74`, `橫折鉤`], [`M14,42 L44,42`, `橫`], [`M14,62 L44,62`, `橫`], [`M30,22 Q26,64 10,88`, `撇`], ...box(C.erDuo, 56, 14, 92, 90)],
+      '得': [...box(C.shuangRen, 8, 12, 36, 88), ...box(C.ri, 44, 14, 84, 44), [`M40,54 L88,54`, `橫`], [`M36,68 L92,68`, `橫`], [`M74,56 L74,90 L60,80`, `豎鉤`], [`M48,74 L58,84`, `點`]],
+      '於': [[`M26,12 L34,24`, `點`], [`M10,30 L48,30`, `橫`], [`M28,32 L44,48 L36,88 L24,78`, `橫折鉤`], [`M28,32 Q22,62 10,82`, `撇`], [`M66,14 Q56,36 46,50`, `撇`], [`M66,16 Q78,36 92,48`, `捺`], [`M62,50 L74,62`, `點`], [`M58,72 L78,88`, `點`]],
+      '于': [[`M22,20 L78,20`, `橫`], [`M12,48 L88,48`, `橫`], [`M52,20 L52,88 L36,78`, `豎鉤`]],
+      '著': [[`M32,12 L40,24`, `點`], [`M68,12 L58,24`, `撇`], [`M18,28 L82,28`, `橫`], [`M24,40 L76,40`, `橫`], [`M50,28 L50,52`, `豎`], [`M12,52 L88,52`, `橫`], [`M50,42 Q32,68 12,82`, `撇`], ...box(C.muEye, 34, 58, 78, 92)],
+      '着': [[`M32,12 L40,24`, `點`], [`M68,12 L58,24`, `撇`], [`M18,28 L82,28`, `橫`], [`M24,40 L76,40`, `橫`], [`M12,52 L88,52`, `橫`], [`M50,28 Q42,66 12,82`, `撇`], ...box(C.muEye, 34, 58, 78, 92)],
+      '下': [[`M14,18 L86,18`, `橫`], [`M50,18 L50,88`, `豎`], [`M58,42 L80,58`, `點`]],
+      '自': [[`M50,10 Q44,22 36,28`, `撇`], [`M24,28 L24,88`, `豎`], [`M24,28 L76,28 L76,88`, `橫折`], [`M26,48 L74,48`, `橫`], [`M26,68 L74,68`, `橫`], [`M26,86 L74,86`, `橫`]],
+      '之': [[`M44,14 L54,28`, `點`], [`M20,38 L74,38 Q50,62 20,82`, `橫撇`], [`M14,76 Q46,74 90,88`, `捺`]],
+      '年': [[`M34,12 Q24,34 12,46`, `撇`], [`M26,28 L82,28`, `橫`], [`M24,48 L78,48`, `橫`], [`M26,48 L26,68`, `豎`], [`M12,68 L88,68`, `橫`], [`M54,28 L54,92`, `豎`]],
+      '過': [[`M28,14 L28,44`, `豎`], [`M28,14 L78,14 L78,44`, `橫折`], [`M48,28 L48,44`, `豎`], [`M48,28 L76,28`, `橫`], [`M20,44 L20,76`, `豎`], [`M20,44 L86,44 L86,76 L74,68`, `橫折鉤`], ...box(C.kou, 36, 52, 68, 72), ...box(C.chuo, 8, 16, 92, 88)],
+      '过': [...box(C.cun, 38, 14, 88, 74), ...box(C.chuo, 8, 16, 92, 88)],
+      '發': [[`M22,18 L44,18 Q36,38 14,50`, `橫撇`], [`M20,28 L32,36`, `點`], [`M74,14 L60,26`, `撇`], [`M52,18 Q70,38 88,48`, `捺`], [`M80,24 L68,36`, `撇`], [`M34,42 L68,42 L64,56`, `橫折`], [`M32,56 L66,56`, `橫`], [`M32,56 L26,70 L66,70`, `豎折折鉤`], [`M46,44 Q42,74 16,90`, `撇`], [`M52,62 L78,62 Q64,80 34,90`, `橫撇`], [`M54,70 L86,90`, `捺`], [`M74,48 L84,56`, `點`]],
+      '发': [[`M32,20 L22,48 L80,48`, `豎折`], [`M52,12 Q48,60 14,88`, `撇`], [`M38,56 L78,56 Q60,78 24,90`, `橫撇`], [`M42,64 L88,90`, `捺`], [`M66,18 L80,32`, `點`]],
+      '後': [...box(C.shuangRen, 8, 12, 34, 88), [`M60,12 Q50,24 40,32 L68,32`, `撇折`], [`M76,20 Q56,40 38,52 L82,48`, `撇折`], [`M76,42 L88,56`, `點`], [`M58,56 Q48,70 36,80`, `撇`], [`M54,64 L80,64 Q64,80 34,90`, `橫撇`], [`M48,72 L88,90`, `捺`]],
+      '后': [[`M76,12 Q46,20 22,22`, `撇`], [`M22,22 Q22,64 10,88`, `撇`], [`M24,42 L88,42`, `橫`], ...box(C.kou, 30, 56, 84, 88)],
+      '作': [...box(C.renPang, 8, 12, 34, 88), [`M56,12 Q48,32 36,46`, `撇`], [`M50,28 L90,28`, `橫`], [`M56,28 L56,90`, `豎`], [`M58,48 L86,48`, `橫`], [`M58,68 L86,68`, `橫`]],
+      '裡': [...box(C.tuPang, 6, 20, 34, 86), ...box(C.tian, 40, 14, 88, 52), [`M42,62 L86,62`, `橫`], [`M64,16 L64,86`, `豎`], [`M44,74 L84,74`, `橫`], [`M36,88 L92,88`, `橫`]],
+      '里': [...box(C.tian, 20, 14, 80, 54), [`M22,68 L78,68`, `橫`], [`M50,16 L50,86`, `豎`], [`M12,86 L88,86`, `橫`]],
+
+      // 51-100
+      '用': [[`M24,16 Q24,62 12,88`, `撇`], [`M24,16 L80,16 L80,88 L66,78`, `橫折鉤`], [`M26,40 L78,40`, `橫`], [`M26,64 L78,64`, `橫`], [`M52,18 L52,86`, `豎`]],
+      '道': [[`M46,12 L54,22`, `點`], [`M74,10 L66,22`, `撇`], [`M34,26 L90,26`, `橫`], [`M60,26 L56,36`, `撇`], ...box(C.muEye, 40, 36, 84, 76), ...box(C.chuo, 8, 16, 92, 88)],
+      '行': [...box(C.shuangRen, 8, 12, 42, 88), [`M48,22 L88,22`, `橫`], [`M42,46 L94,46`, `橫`], [`M72,46 L72,90 L56,80`, `豎鉤`]],
+      '所': [[`M44,12 Q30,20 18,22`, `撇`], [`M18,22 Q18,62 10,86`, `撇`], [`M20,38 L46,38 L44,58`, `橫折`], [`M20,58 L44,58`, `橫`], [`M84,12 Q70,22 56,24`, `撇`], [`M56,24 Q56,64 44,88`, `撇`], [`M58,44 L92,44`, `橫`], [`M76,44 L76,90`, `豎`]],
+      '然': [[`M26,12 Q18,28 10,38`, `撇`], [`M26,18 L44,18 Q36,48 12,62`, `橫撇`], [`M22,30 L32,38`, `點`], [`M16,42 L26,50`, `點`], [`M50,32 L86,32`, `橫`], [`M68,12 Q64,46 46,62`, `撇`], [`M68,36 Q78,52 90,62`, `捺`], [`M76,14 L84,24`, `點`], [`M18,74 L14,88`, `點`], [`M36,74 L40,88`, `點`], [`M56,74 L62,88`, `點`], [`M76,72 L86,88`, `點`]],
+      '家': [...box(C.baoGai, 12, 8, 88, 36), [`M22,34 L78,34`, `橫`], [`M50,34 Q34,48 16,54`, `撇`], [`M44,44 Q62,64 46,92 L34,82`, `彎鉤`], [`M48,50 Q32,64 14,72`, `撇`], [`M52,58 Q34,74 14,86`, `撇`], [`M76,42 Q66,52 56,58`, `撇`], [`M54,54 Q70,74 88,86`, `捺`]],
+      '種': [...box(C.hePang, 6, 12, 38, 88), [`M80,10 Q62,18 44,20`, `撇`], [`M38,30 L92,30`, `橫`], ...box(C.tian, 44, 40, 86, 66), [`M65,20 L65,86`, `豎`], [`M44,76 L86,76`, `橫`], [`M38,88 L92,88`, `橫`]],
+      '种': [...box(C.hePang, 8, 12, 42, 88), [`M48,30 L48,66`, `豎`], [`M48,30 L88,30 L88,64`, `橫折`], [`M50,64 L86,64`, `橫`], [`M68,10 L68,92`, `豎`]],
+      '事': [[`M14,20 L86,20`, `橫`], [`M24,30 L24,44`, `豎`], [`M24,30 L76,30 L76,44`, `橫折`], [`M26,44 L74,44`, `橫`], [`M22,54 L80,54 L76,76`, `橫折`], [`M10,65 L90,65`, `橫`], [`M20,76 L76,76`, `橫`], [`M50,10 L50,92 L36,82`, `豎鉤`]],
+      '成': [[`M18,28 L84,28`, `橫`], [`M22,28 Q22,64 10,86`, `撇`], [`M22,50 L44,50 Q42,74 34,82 L26,74`, `橫折鉤`], [`M56,10 Q60,64 88,90 L92,72`, `斜鉤`], [`M82,42 Q66,68 42,88`, `撇`], [`M72,12 L84,22`, `點`]],
+      '方': [[`M46,12 L54,24`, `點`], [`M12,30 L88,30`, `橫`], [`M48,46 L76,46 Q72,80 62,88 L46,78`, `橫折鉤`], [`M50,30 Q40,62 14,86`, `撇`]],
+      '多': [[`M54,10 Q38,26 20,38`, `撇`], [`M44,18 L74,18 Q58,42 22,56`, `橫撇`], [`M36,28 L48,38`, `點`], [`M58,46 Q42,64 20,76`, `撇`], [`M48,54 L80,54 Q62,78 20,92`, `橫撇`], [`M40,66 L52,76`, `點`]],
+      '經': [...box(C.siPang, 6, 12, 38, 88), [`M44,20 L88,20`, `橫`], [`M50,28 L44,44`, `撇折`], [`M66,28 L60,44`, `撇折`], [`M82,28 L76,44`, `撇折`], [`M44,58 L86,58`, `橫`], [`M65,58 L65,86`, `豎`], [`M38,86 L92,86`, `橫`]],
+      '经': [...box(C.siPangSimp, 8, 12, 40, 88), [`M44,20 L86,20 Q72,48 42,62`, `橫撇`], [`M48,34 L88,62`, `點`], [`M46,66 L84,66`, `橫`], [`M65,66 L65,86`, `豎`], [`M40,86 L90,86`, `橫`]],
+      '麼': [[`M48,10 L54,18`, `點`], [`M18,22 L86,22`, `橫`], [`M18,22 Q18,64 10,88`, `撇`], [`M24,36 L52,36`, `橫`], [`M38,26 L38,56`, `豎`], [`M38,36 L24,52`, `撇`], [`M40,40 L50,50`, `點`], [`M58,36 L86,36`, `橫`], [`M72,26 L72,56`, `豎`], [`M72,36 L58,52`, `撇`], [`M74,40 L84,50`, `點`], [`M54,54 Q44,62 34,68`, `撇`], [`M58,64 Q44,76 30,84 L78,78`, `撇折`], [`M68,68 L84,88`, `點`]],
+      '么': [[`M56,14 Q42,38 22,52`, `撇`], [`M64,34 Q46,62 24,80 L80,76`, `撇折`], [`M70,64 L86,88`, `點`]],
+      '去': [[`M22,28 L78,28`, `橫`], [`M50,10 L50,52`, `豎`], [`M12,52 L88,52`, `橫`], [`M50,52 Q36,72 22,86 L80,80`, `撇折`], [`M70,68 L86,88`, `點`]],
+      '法': [...box(C.shuiPang, 8, 14, 34, 88), [`M42,30 L86,30`, `橫`], [`M64,10 L64,54`, `豎`], [`M36,54 L90,54`, `橫`], [`M64,54 Q52,72 38,86 L84,80`, `撇折`], [`M74,68 L90,88`, `點`]],
+      '學': [[`M36,12 Q28,22 20,28`, `撇`], [`M20,26 L24,44`, `豎`], [`M22,34 L34,34`, `橫`], [`M24,42 L34,42`, `橫`], [`M56,14 L42,26`, `撇`], [`M44,18 L56,28`, `點`], [`M56,30 L42,42`, `撇`], [`M44,34 L56,44`, `點`], [`M66,18 L80,18 L78,44`, `橫折`], [`M66,30 L78,30`, `橫`], [`M66,42 L78,42`, `橫`], [`M16,48 L12,60`, `點`], [`M16,48 L88,48 L80,58`, `橫鉤`], ...box(C.zi, 24, 54, 78, 92)],
+      '学': [[`M26,14 L34,28`, `點`], [`M48,10 L56,26`, `點`], [`M76,12 L66,28`, `撇`], [`M18,32 L12,46`, `點`], [`M18,32 L86,32 L78,44`, `橫鉤`], ...box(C.zi, 20, 44, 82, 92)],
+      '如': [...box(C.nuPang, 8, 14, 50, 88), ...box(C.kou, 54, 24, 90, 82)],
+      '都': [[`M14,26 L46,26`, `橫`], [`M32,12 L32,42`, `豎`], [`M10,42 L54,42`, `橫`], [`M50,16 Q32,48 10,68`, `撇`], ...box(C.ri, 22, 54, 50, 88), ...box(C.erDuo, 56, 14, 92, 90)],
+      '都Simp': [],
+      '同': [[`M18,16 L18,88`, `豎`], [`M18,16 L82,16 L82,88 L68,78`, `橫折鉤`], [`M30,32 L70,32`, `橫`], ...box(C.kou, 32, 42, 68, 74)],
+      '現': [...box(C.yuPang, 8, 16, 36, 86), ...box(C.bei, 42, 14, 86, 68), [`M56,68 Q46,82 32,90`, `撇`], [`M70,68 L70,84 Q70,90 92,88 L92,76`, `豎彎鉤`]],
+      '现': [...box(C.yuPang, 8, 16, 36, 86), [`M44,18 L44,68`, `豎`], [`M44,18 L82,18 L82,68`, `橫折`], [`M62,30 Q58,72 34,90`, `撇`], [`M68,54 L68,84 Q68,90 92,88 L92,76`, `豎彎鉤`]],
+      '當': [[`M50,10 L50,28`, `豎`], [`M24,14 L34,26`, `點`], [`M76,14 L66,26`, `撇`], ...box(C.kou, 26, 28, 74, 48), ...box(C.tian, 20, 52, 80, 90)],
+      '当': [[`M50,12 L50,42`, `豎`], [`M22,18 L34,34`, `點`], [`M78,18 L66,34`, `撇`], [`M22,44 L80,44 L80,88`, `橫折`], [`M24,64 L78,64`, `橫`], [`M20,86 L80,86`, `橫`]],
+      '沒': [...box(C.shuiPang, 8, 14, 34, 88), [`M52,16 Q48,34 40,46`, `撇`], [`M52,16 L76,16 L76,38 Q76,42 90,42`, `橫折彎`], [`M44,54 L80,54 Q62,76 34,88`, `橫撇`], [`M46,60 L88,88`, `捺`]],
+      '動': [[`M76,12 Q52,18 20,22`, `撇`], [`M12,30 L54,30`, `橫`], ...box(C.tian, 16, 38, 50, 66), [`M33,20 L33,86`, `豎`], [`M16,74 L48,74`, `橫`], [`M12,88 L52,78`, `提`], [`M56,36 L88,36 Q84,82 74,88 L62,78`, `橫折鉤`], [`M74,12 Q70,62 48,88`, `撇`]],
+      '动': [[`M16,28 L46,28`, `橫`], [`M10,50 L52,50`, `橫`], [`M32,50 L16,78 L46,72`, `撇折`], [`M40,62 L50,78`, `點`], [`M56,36 L88,36 Q84,82 74,88 L62,78`, `橫折鉤`], [`M74,12 Q70,62 48,88`, `撇`]],
+      '面': [[`M12,20 L88,20`, `橫`], [`M50,20 L42,36`, `撇`], [`M18,38 L18,88`, `豎`], [`M18,38 L82,38 L82,88`, `橫折`], [`M38,40 L38,86`, `豎`], [`M62,40 L62,86`, `豎`], [`M40,54 L60,54`, `橫`], [`M40,70 L60,70`, `橫`], [`M20,86 L80,86`, `橫`]],
+      '起': [[`M14,24 L46,24`, `橫`], [`M30,10 L30,40`, `豎`], [`M10,40 L52,40`, `橫`], [`M30,40 L30,74`, `豎`], [`M32,56 L48,56`, `橫`], [`M18,52 Q16,72 10,88`, `撇`], [`M16,70 Q42,84 92,90`, `捺`], [`M56,22 L84,22 L84,42`, `橫折`], [`M58,42 L82,42`, `橫`], [`M58,42 L58,68 Q58,74 88,74 L88,62`, `豎彎鉤`]],
+      '看': [[`M76,12 Q46,18 20,22`, `撇`], [`M18,32 L82,32`, `橫`], [`M10,46 L90,46`, `橫`], [`M50,18 Q42,56 12,78`, `撇`], ...box(C.muEye, 30, 50, 76, 92)],
+      '定': [...box(C.baoGai, 12, 8, 88, 36), [`M22,36 L78,36`, `橫`], [`M50,36 L50,80`, `豎`], [`M50,58 L78,58`, `橫`], [`M32,50 Q24,72 12,88`, `撇`], [`M28,68 Q56,82 88,88`, `捺`]],
+      '天': [[`M20,24 L80,24`, `橫`], [`M12,48 L88,48`, `橫`], [`M50,24 Q46,64 14,88`, `撇`], [`M48,48 Q66,70 88,88`, `捺`]],
+      '分': [[`M40,14 Q28,34 12,48`, `撇`], [`M56,12 Q70,34 90,48`, `捺`], [`M26,46 L76,46 Q72,82 62,88 L48,78`, `橫折鉤`], [`M48,46 Q40,68 20,86`, `撇`]],
+      '還': [[`M40,14 L40,30`, `豎`], [`M40,14 L84,14 L84,30`, `橫折`], [`M54,16 L54,28`, `豎`], [`M70,16 L70,28`, `豎`], [`M42,28 L82,28`, `橫`], [`M36,36 L88,36`, `橫`], ...box(C.kou, 44, 42, 80, 56), [`M58,56 Q48,66 36,72`, `撇`], [`M52,62 L52,78`, `豎提`], [`M76,58 Q68,66 60,70`, `撇`], [`M58,64 L86,78`, `捺`], ...box(C.chuo, 8, 16, 92, 88)],
+      '还': [[`M40,22 L86,22`, `橫`], [`M66,22 Q54,48 36,64`, `撇`], [`M64,36 L64,78`, `豎`], [`M70,48 L88,64`, `點`], ...box(C.chuo, 8, 16, 92, 88)],
+      '進': [[`M50,12 Q42,28 32,38`, `撇`], [`M42,30 L42,76`, `豎`], [`M66,12 L62,26`, `點`], [`M44,28 L86,28`, `橫`], [`M64,28 L64,74`, `豎`], [`M44,44 L84,44`, `橫`], [`M44,58 L84,58`, `橫`], [`M44,74 L88,74`, `橫`], ...box(C.chuo, 8, 16, 92, 88)],
+      '进': [[`M42,30 L84,30`, `橫`], [`M38,50 L88,50`, `橫`], [`M54,14 Q52,58 38,76`, `撇`], [`M72,12 L72,78`, `豎`], ...box(C.chuo, 8, 16, 92, 88)],
+      '好': [...box(C.nuPang, 8, 14, 48, 86), ...box(C.zi, 48, 14, 92, 88)],
+      '小': [[`M50,14 L50,88 L36,76`, `豎鉤`], [`M28,36 Q22,54 12,68`, `點`], [`M72,36 L88,68`, `點`]],
+      '部': [[`M28,12 L36,22`, `點`], [`M12,26 L52,26`, `橫`], [`M20,30 L26,48`, `點`], [`M44,28 L38,48`, `撇`], [`M10,50 L54,50`, `橫`], ...box(C.kou, 16, 58, 48, 84), ...box(C.erDuo, 58, 14, 92, 90)],
+      '其': [[`M14,26 L86,26`, `橫`], [`M34,12 L34,68`, `豎`], [`M66,12 L66,68`, `豎`], [`M36,40 L64,40`, `橫`], [`M36,54 L64,54`, `橫`], [`M10,68 L90,68`, `橫`], [`M38,74 Q26,84 14,90`, `撇`], [`M62,74 L84,90`, `點`]],
+      '些': [[`M32,12 L32,54`, `豎`], [`M32,32 L50,32`, `橫`], [`M18,24 L18,56`, `豎`], [`M12,58 L50,48`, `提`], [`M82,20 L58,34`, `撇`], [`M58,12 L58,48 Q58,54 88,52 L88,42`, `豎彎鉤`], [`M22,68 L78,68`, `橫`], [`M12,86 L88,86`, `橫`]],
+      '主': [[`M46,12 L54,24`, `點`], [`M18,32 L82,32`, `橫`], [`M50,32 L50,84`, `豎`], [`M22,58 L78,58`, `橫`], [`M12,84 L88,84`, `橫`]],
+      '樣': [...box(C.muPang, 6, 12, 34, 88), [`M48,12 L56,22`, `點`], [`M78,12 L70,22`, `撇`], [`M40,26 L88,26`, `橫`], [`M44,38 L84,38`, `橫`], [`M40,50 L88,50`, `橫`], [`M64,26 L64,50`, `豎`], [`M64,52 L64,90 L52,82`, `豎鉤`], [`M42,64 L54,64 Q48,78 36,86`, `橫撇`], [`M84,60 L72,70`, `撇`], [`M66,68 L92,88`, `捺`]],
+      '样': [...box(C.muPang, 6, 12, 36, 88), [`M48,14 L56,26`, `點`], [`M80,14 L72,26`, `撇`], [`M42,32 L88,32`, `橫`], [`M44,48 L86,48`, `橫`], [`M38,66 L92,66`, `橫`], [`M65,32 L65,92`, `豎`]],
+      '理': [...box(C.yuPang, 8, 18, 36, 82), ...box(C.tian, 44, 14, 88, 52), [`M46,68 L86,68`, `橫`], [`M66,16 L66,86`, `豎`], [`M38,86 L92,86`, `橫`]],
+      '心': [...box(C.xin, 8, 16, 92, 86)],
+      '她': [...box(C.nuPang, 8, 14, 44, 86), ...box(C.ye, 46, 14, 92, 88)],
+      '本': [[`M14,32 L86,32`, `橫`], [`M50,10 L50,92`, `豎`], [`M50,32 Q34,60 12,78`, `撇`], [`M52,34 Q68,60 90,78`, `捺`], [`M30,72 L70,72`, `橫`]],
+      '前': [[`M32,10 L40,20`, `點`], [`M68,10 L58,20`, `撇`], [`M12,26 L88,26`, `橫`], ...box(C.yue, 18, 36, 46, 88), ...box(C.liDao, 54, 34, 88, 90)],
+      '開': [...box(C.men, 10, 12, 90, 90), [`M32,56 L68,56`, `橫`], [`M28,70 L72,70`, `橫`], [`M42,56 Q40,78 30,88`, `撇`], [`M58,56 L58,88`, `豎`]],
+      '开': [[`M22,22 L78,22`, `橫`], [`M12,48 L88,48`, `橫`], [`M38,22 Q36,64 18,88`, `撇`], [`M64,22 L64,90`, `豎`]],
+      '但': [...box(C.renPang, 8, 12, 34, 88), ...box(C.ri, 42, 16, 88, 70), [`M36,86 L92,86`, `橫`]],
+      '因': [[`M16,14 L16,88`, `豎`], [`M16,14 L84,14 L84,88`, `橫折`], ...box([[`M28,42 L72,42`, `橫`], [`M50,24 Q46,60 24,78`, `撇`], [`M50,48 Q62,64 76,78`, `點`]], 22, 24, 78, 80), [`M18,86 L82,86`, `橫`]],
+      '只': [...box(C.kou, 24, 16, 76, 54), [`M38,62 Q28,78 14,90`, `撇`], [`M62,62 L86,88`, `點`]],
+      '從': [...box(C.shuangRen, 8, 12, 32, 88), [`M52,12 Q46,34 36,48`, `撇`], [`M50,30 L60,44`, `點`], [`M78,12 Q72,34 62,48`, `撇`], [`M74,30 L90,46`, `點`], [`M64,48 L64,84`, `豎`], [`M66,64 L84,64`, `橫`], [`M48,58 Q42,74 34,88`, `撇`], [`M46,72 Q66,84 92,90`, `捺`]],
+      '从': [[`M38,16 Q30,54 12,82`, `撇`], [`M30,50 L46,70`, `點`], [`M68,14 Q58,56 38,88`, `撇`], [`M62,48 Q74,70 90,88`, `捺`]],
+      '想': [...box(C.mu, 10, 10, 48, 60), ...box(C.muEye, 54, 14, 86, 56), ...box(C.xin, 12, 60, 88, 94)],
+      '實': [...box(C.baoGai, 10, 8, 90, 32), ...box(C.tian, 26, 28, 74, 52), [`M50,28 L50,52`, `豎`], ...box(C.bei, 22, 54, 78, 92)],
+      '实': [...box(C.baoGai, 10, 10, 90, 38), [`M32,42 L44,54`, `點`], [`M24,58 L38,70`, `點`], [`M14,68 L86,68`, `橫`], [`M52,32 Q46,72 14,90`, `撇`], [`M54,68 Q70,82 88,90`, `捺`]]
+    };
+
+    function getStrokesForChar(item, script) {
+      const ch = script === 'simp' ? item.s : item.t;
+      if (STROKE_MAP[ch]) return STROKE_MAP[ch];
+      return STROKE_MAP[item.t] || [[`M20,50 L80,50`, `橫`]];
+    }
+
+    // =========================================================================
+    // 3. Application State
+    // =========================================================================
+    const DEFAULT_STATE = {
+      currentRank: 1,
+      scriptMode: 'trad',
+      phoneticMode: 'both',
+      filterMode: 'all',
+      searchQuery: '',
+      speechRate: 1.0,
+      masteredRanks: [],
+      starredRanks: [],
+      practiceCounts: {},
+      quizCorrect: 0,
+      quizTotal: 0
+    };
+
+    let appState = Object.assign({}, DEFAULT_STATE);
+    let blindMode = false;
+    let practiceMode = 'guided'; // 'guided' | 'free'
+    let showWatermark = true;
+    let showNumbers = true;
+    let animSpeedMs = 700;
+
+    // Stroke Animation & Tracing State
+    let animTimer = null;
+    let isPlayingAnim = false;
+    let animStep = 0; // how many strokes shown in preview
+    let guidedNextStroke = 0; // 0-indexed next stroke to trace in guided mode
+    let freeStrokes = []; // array of point arrays [[{x,y}, ...]]
+    let activePointerStroke = null;
+    let isDrawing = false;
+
+    // Quiz State
+    let currentQuizTarget = null;
+    let currentQuizChoices = [];
+    let quizAnswered = false;
+
+    // =========================================================================
+    // 4. Persistence Helpers (Gemini Notebook Shim API)
+    // =========================================================================
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            currentRank: appState.currentRank,
+            scriptMode: appState.scriptMode,
+            phoneticMode: appState.phoneticMode,
+            filterMode: appState.filterMode,
+            speechRate: appState.speechRate,
+            masteredRanks: appState.masteredRanks,
+            starredRanks: appState.starredRanks,
+            practiceCounts: appState.practiceCounts,
+            quizCorrect: appState.quizCorrect,
+            quizTotal: appState.quizTotal
+          });
+        } catch (err) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    async function loadState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+            if (!Array.isArray(appState.masteredRanks)) appState.masteredRanks = [];
+            if (!Array.isArray(appState.starredRanks)) appState.starredRanks = [];
+            if (!appState.practiceCounts || typeof appState.practiceCounts !== 'object') appState.practiceCounts = {};
+          }
+        } catch (err) {
+          // Start fresh on error
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. Filtering & Lookup
+    // =========================================================================
+    function getFilteredList() {
+      const q = (appState.searchQuery || '').trim().toLowerCase();
+      return CHAR_DATA.filter((item) => {
+        if (appState.filterMode === 'top50' && item.r > 50) return false;
+        if (appState.filterMode === 'next50' && item.r <= 50) return false;
+        if (appState.filterMode === 'diff' && item.t === item.s) return false;
+        if (appState.filterMode === 'unmastered' && appState.masteredRanks.includes(item.r)) return false;
+        if (appState.filterMode === 'starred' && !appState.starredRanks.includes(item.r)) return false;
+        if (q) {
+          const hay = `${item.t} ${item.s} ${item.p} ${item.z} ${item.m} ${item.r}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getCurrentItem() {
+      return CHAR_DATA.find((c) => c.r === appState.currentRank) || CHAR_DATA[0];
+    }
+
+    function activeGlyph(item) {
+      return appState.scriptMode === 'simp' ? item.s : item.t;
+    }
+
+    // =========================================================================
+    // 6. Speech Synthesis (Taiwan Mandarin zh-TW / zh-CN)
+    // =========================================================================
+    function speakText(text) {
+      const statusEl = document.getElementById('tts-status');
+      if (!('speechSynthesis' in window)) {
+        if (statusEl) {
+          statusEl.style.display = 'flex';
+          statusEl.className = 'inline-notice is-error';
+          statusEl.textContent = `目前瀏覽器或預覽環境不支援語音朗讀（Web Speech API），請依畫面注音與漢語拼音發音。`;
+        }
+        return;
+      }
+      if (statusEl) statusEl.style.display = 'none';
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices() || [];
+        const preferredLang = appState.scriptMode === 'trad' ? 'zh-TW' : 'zh-CN';
+        const matchVoice = voices.find((v) => v.lang === preferredLang) ||
+                           voices.find((v) => v.lang && v.lang.startsWith('zh')) || null;
+        if (matchVoice) utter.voice = matchVoice;
+        utter.lang = preferredLang;
+        utter.rate = appState.speechRate;
+        utter.pitch = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        if (statusEl) {
+          statusEl.style.display = 'flex';
+          statusEl.className = 'inline-notice is-error';
+          statusEl.textContent = `語音播放暫時無法啟動，請再試一次或檢查裝置音量設定。`;
+        }
+      }
+    }
+
+    function speakCurrentChar() {
+      const item = getCurrentItem();
+      speakText(activeGlyph(item));
+    }
+
+    function speakWord(wordText) {
+      speakText(wordText);
+    }
+
+    function handleHeroKey(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        speakCurrentChar();
+      }
+    }
+
+    // =========================================================================
+    // 7. Rendering: Metrics, Flashcard, Grid
+    // =========================================================================
+    function renderMetrics() {
+      const item = getCurrentItem();
+      const masteredCount = appState.masteredRanks.length;
+      const totalPractices = Object.values(appState.practiceCounts).reduce((a, b) => a + b, 0);
+
+      const mEl = document.getElementById('metric-mastered');
+      if (mEl) mEl.textContent = `${masteredCount} / 100`;
+
+      const fillEl = document.getElementById('progress-fill');
+      if (fillEl) fillEl.style.width = `${masteredCount}%`;
+
+      const starEl = document.getElementById('metric-starred');
+      if (starEl) starEl.textContent = `已收藏 ${appState.starredRanks.length} 字 · 練習次數 ${totalPractices} 次`;
+
+      const curEl = document.getElementById('metric-current');
+      if (curEl) curEl.textContent = `第 ${item.r} 名 · ${activeGlyph(item)}`;
+
+      const tierEl = document.getElementById('metric-tier');
+      if (tierEl) {
+        tierEl.textContent = item.r <= 50
+          ? `字頻 1–50 基礎核心（高頻前五十核心詞彙）`
+          : `字頻 51–100 進階高頻（擴展日常閱讀與書寫）`;
+      }
+
+      const quizEl = document.getElementById('metric-quiz');
+      if (quizEl) quizEl.textContent = `${appState.quizCorrect} / ${appState.quizTotal}`;
+
+      const quizRateEl = document.getElementById('metric-quiz-rate');
+      if (quizRateEl) {
+        if (appState.quizTotal === 0) {
+          quizRateEl.textContent = `尚未作答 · 下方測驗區可隨時練習`;
+        } else {
+          const pct = Math.round((appState.quizCorrect / appState.quizTotal) * 100);
+          quizRateEl.textContent = `目前答對率 ${pct}%`;
+        }
+      }
+    }
+
+    function formatPhoneticString(z, p) {
+      if (appState.phoneticMode === 'zhuyin') return z;
+      if (appState.phoneticMode === 'pinyin') return p;
+      if (appState.phoneticMode === 'hide') return `•••`;
+      return `${z} · ${p}`;
+    }
+
+    function renderFlashcard() {
+      const item = getCurrentItem();
+      const glyph = activeGlyph(item);
+      const strokes = getStrokesForChar(item, appState.scriptMode);
+      const strokeCount = strokes.length;
+
+      const badge = document.getElementById('card-rank-badge');
+      if (badge) badge.textContent = `#${String(item.r).padStart(3, '0')} / 100`;
+
+      const tileRank = document.getElementById('hero-tile-rank');
+      if (tileRank) tileRank.textContent = `#${String(item.r).padStart(2, '0')}`;
+
+      const charText = document.getElementById('hero-char-text');
+      if (charText) charText.textContent = glyph;
+
+      const cpTag = document.getElementById('tag-counterpart');
+      if (cpTag) {
+        if (item.t === item.s) {
+          cpTag.textContent = `繁簡同形`;
+          cpTag.className = 'tag';
+        } else {
+          cpTag.textContent = appState.scriptMode === 'trad' ? `簡體：${item.s}` : `繁體：${item.t}`;
+          cpTag.className = 'tag tag-cinnabar';
+        }
+      }
+
+      const radTag = document.getElementById('tag-radical');
+      if (radTag) radTag.textContent = `部首：${item.rad} · ${strokeCount} 畫`;
+
+      const phonBox = document.getElementById('phonetics-box');
+      const altEl = document.getElementById('display-alt-reading');
+      const meanEl = document.getElementById('display-meaning');
+      const blindBtn = document.getElementById('btn-toggle-blind');
+
+      const hideAll = blindMode || appState.phoneticMode === 'hide';
+      if (phonBox) {
+        if (hideAll) {
+          phonBox.innerHTML = `<button type="button" class="phonetic-hidden" onclick="revealBlindOnce()">已遮蔽讀音（點擊顯示或再聽發音）</button>`;
+        } else {
+          let html = '';
+          if (appState.phoneticMode === 'both' || appState.phoneticMode === 'zhuyin') {
+            html += `<span class="zhuyin-display">${item.z}</span>`;
+          }
+          if (appState.phoneticMode === 'both' || appState.phoneticMode === 'pinyin') {
+            html += `<span class="pinyin-display">${item.p}</span>`;
+          }
+          phonBox.innerHTML = html;
+        }
+      }
+      if (altEl) {
+        altEl.textContent = (!hideAll && item.alt) ? item.alt : '';
+      }
+      if (meanEl) {
+        meanEl.textContent = blindMode ? `（提示已遮蔽，點擊「遮蔽提示」按鈕可恢復顯示）` : item.m;
+      }
+      if (blindBtn) {
+        blindBtn.innerHTML = blindMode
+          ? `<i data-lucide="eye" class="btn-icon" aria-hidden="true"></i>顯示提示`
+          : `<i data-lucide="eye-off" class="btn-icon" aria-hidden="true"></i>遮蔽提示`;
+      }
+
+      // Words
+      const wordsEl = document.getElementById('words-list');
+      if (wordsEl) {
+        wordsEl.innerHTML = item.w.map((w) => {
+          const wg = appState.scriptMode === 'simp' ? w.s : w.t;
+          const pron = blindMode ? `•••` : formatPhoneticString(w.z, w.p);
+          const gloss = blindMode ? `` : w.g;
+          return `
+            <div class="word-item">
+              <div class="word-main">
+                <span class="word-hanzi">${wg}</span>
+                <span class="word-pron">${pron}</span>
+                <span class="word-gloss">${gloss}</span>
+              </div>
+              <button type="button" class="btn" style="min-height:36px; padding: 2px 10px;" onclick="speakWord('${wg}')" aria-label="朗讀詞彙 ${wg}">
+                <i data-lucide="volume-2" class="btn-icon" aria-hidden="true"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Star & Master buttons
+      const isStarred = appState.starredRanks.includes(item.r);
+      const isMastered = appState.masteredRanks.includes(item.r);
+      const starBtn = document.getElementById('btn-star');
+      if (starBtn) {
+        starBtn.setAttribute('aria-pressed', String(isStarred));
+        starBtn.innerHTML = `<i data-lucide="star" class="btn-icon" aria-hidden="true"></i>${isStarred ? '已收藏字卡' : '收藏字卡'}`;
+      }
+      const masterBtn = document.getElementById('btn-master');
+      if (masterBtn) {
+        masterBtn.setAttribute('aria-pressed', String(isMastered));
+        masterBtn.innerHTML = `<i data-lucide="check-circle-2" class="btn-icon" aria-hidden="true"></i>${isMastered ? '已標記熟練 ✓' : '標記已熟練'}`;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderGrid() {
+      const container = document.getElementById('grid-container');
+      if (!container) return;
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="margin: 0 0 var(--space-sm) 0; font-weight: 500;">找不到符合篩選條件的字卡</p>
+            <p style="margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant); font-size: 0.875rem;">請嘗試清除搜尋關鍵字，或切換回「全部百字（1–100）」。</p>
+            <button type="button" class="btn btn-primary" onclick="clearFilters()">顯示全部百字</button>
+          </div>
+        `;
+        return;
+      }
+
+      const group1 = list.filter((x) => x.r <= 50);
+      const group2 = list.filter((x) => x.r > 50);
+
+      function buildTiles(items) {
+        return `<div class="char-grid">` + items.map((item) => {
+          const isActive = item.r === appState.currentRank;
+          const isMastered = appState.masteredRanks.includes(item.r);
+          const isStarred = appState.starredRanks.includes(item.r);
+          const glyph = activeGlyph(item);
+          let phon = '';
+          if (appState.phoneticMode === 'zhuyin' || appState.phoneticMode === 'both') phon = item.z;
+          else if (appState.phoneticMode === 'pinyin') phon = item.p;
+          return `
+            <button type="button"
+              class="grid-tile ${isActive ? 'is-active' : ''} ${isMastered ? 'is-mastered' : ''}"
+              onclick="selectChar(${item.r})"
+              aria-label="字頻第 ${item.r} 名 ${glyph}">
+              <span class="grid-rank">${String(item.r).padStart(2, '0')}</span>
+              ${isStarred ? `<span class="grid-star" aria-hidden="true">★</span>` : ''}
+              <span class="grid-char">${glyph}</span>
+              <span class="grid-phonetic">${phon}</span>
+            </button>
+          `;
+        }).join('') + `</div>`;
+      }
+
+      let html = '';
+      if (group1.length > 0) {
+        html += `
+          <div style="margin-bottom: var(--space-xl);">
+            <div class="grid-section-head">
+              <h2 class="section-title">第一部分：字頻 1–50 核心字彙</h2>
+              <span class="metric-label">顯示 ${group1.length} 字</span>
+            </div>
+            ${buildTiles(group1)}
+          </div>
+        `;
+      }
+      if (group2.length > 0) {
+        html += `
+          <div>
+            <div class="grid-section-head">
+              <h2 class="section-title">第二部分：字頻 51–100 高頻字彙</h2>
+              <span class="metric-label">顯示 ${group2.length} 字</span>
+            </div>
+            ${buildTiles(group2)}
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 8. Stroke Order Studio & Interactive Tracing
+    // =========================================================================
+    function parsePathStart(d) {
+      const m = d.match(/M\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/i);
+      if (!m) return { x: 50, y: 50 };
+      return { x: parseFloat(m[1]), y: parseFloat(m[2]) };
+    }
+
+    function parsePathPoints(d) {
+      const nums = (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+      const pts = [];
+      for (let i = 0; i + 1 < nums.length; i += 2) {
+        pts.push({ x: nums[i], y: nums[i + 1] });
+      }
+      return pts;
+    }
+
+    function renderStrokeSvg() {
+      const item = getCurrentItem();
+      const glyph = activeGlyph(item);
+      const strokes = getStrokesForChar(item, appState.scriptMode);
+
+      const wm = document.getElementById('svg-watermark');
+      if (wm) {
+        wm.textContent = glyph;
+        wm.style.display = showWatermark ? 'block' : 'none';
+      }
+
+      const ghostG = document.getElementById('svg-ghost-strokes');
+      const compG = document.getElementById('svg-completed-strokes');
+      const activeG = document.getElementById('svg-active-stroke');
+      const numG = document.getElementById('svg-stroke-numbers');
+
+      if (!ghostG || !compG || !activeG || !numG) return;
+
+      // Ghost strokes (light guide)
+      ghostG.innerHTML = strokes.map(([d]) =>
+        `<path d="${d}" fill="none" stroke="var(--outline-variant)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />`
+      ).join('');
+
+      // Determine completed vs active highlight
+      const displayCount = isPlayingAnim ? animStep : (practiceMode === 'guided' ? guidedNextStroke : animStep);
+
+      compG.innerHTML = strokes.slice(0, displayCount).map(([d]) =>
+        `<path d="${d}" fill="none" stroke="var(--on-surface)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />`
+      ).join('');
+
+      // Active stroke guide / animation
+      let activeHtml = '';
+      if (isPlayingAnim && animStep > 0 && animStep <= strokes.length) {
+        const [d] = strokes[animStep - 1];
+        const start = parsePathStart(d);
+        activeHtml = `
+          <path class="anim-stroke-path" d="${d}" fill="none" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${start.x}" cy="${start.y}" r="3.4" fill="var(--tertiary)" />
+        `;
+      } else if (practiceMode === 'guided' && guidedNextStroke < strokes.length) {
+        const [d] = strokes[guidedNextStroke];
+        const start = parsePathStart(d);
+        activeHtml = `
+          <path d="${d}" fill="none" stroke="var(--tertiary)" stroke-width="4.5" stroke-dasharray="2.5,2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+          <circle cx="${start.x}" cy="${start.y}" r="3.8" fill="var(--tertiary)" />
+        `;
+      }
+      activeG.innerHTML = activeHtml;
+
+      // Animate dashoffset on newly played stroke
+      if (isPlayingAnim) {
+        const pEl = activeG.querySelector('.anim-stroke-path');
+        if (pEl && typeof pEl.getTotalLength === 'function') {
+          const len = pEl.getTotalLength() || 100;
+          pEl.style.strokeDasharray = `${len}`;
+          pEl.style.strokeDashoffset = `${len}`;
+          pEl.style.transition = `stroke-dashoffset ${Math.max(240, animSpeedMs - 120)}ms var(--ease-out)`;
+          requestAnimationFrame(() => {
+            pEl.style.strokeDashoffset = '0';
+          });
+        }
+      }
+
+      // Stroke numbers
+      if (showNumbers) {
+        numG.innerHTML = strokes.map(([d], idx) => {
+          const pt = parsePathStart(d);
+          const isCur = (practiceMode === 'guided' && idx === guidedNextStroke) || (isPlayingAnim && idx === animStep - 1);
+          const bg = isCur ? 'var(--tertiary)' : 'var(--on-surface)';
+          return `
+            <g transform="translate(${pt.x}, ${pt.y})" aria-hidden="true">
+              <circle r="4.3" fill="${bg}" />
+              <text x="0" y="0.4" text-anchor="middle" dominant-baseline="central" fill="var(--on-primary)" font-size="5.2" font-family="var(--font-label)" font-weight="600">${idx + 1}</text>
+            </g>
+          `;
+        }).join('');
+      } else {
+        numG.innerHTML = '';
+      }
+
+      // Status bar & step chips
+      const curIdx = isPlayingAnim
+        ? Math.max(0, animStep - 1)
+        : (practiceMode === 'guided' ? Math.min(guidedNextStroke, strokes.length - 1) : Math.max(0, animStep - 1));
+      const curStrokeName = strokes[curIdx] ? strokes[curIdx][1] : '';
+
+      const infoLabel = document.getElementById('stroke-info-label');
+      if (infoLabel) {
+        infoLabel.textContent = `總共 ${strokes.length} 畫 · 目前第 ${curIdx + 1} 畫（${curStrokeName}）`;
+      }
+      const progLabel = document.getElementById('practice-progress-label');
+      if (progLabel) {
+        if (practiceMode === 'guided') {
+          progLabel.textContent = guidedNextStroke >= strokes.length
+            ? `已完成全字 ${strokes.length} 畫！`
+            : `依序書寫：第 ${guidedNextStroke + 1} 畫`;
+        } else {
+          progLabel.textContent = `自由臨摹模式（已畫 ${freeStrokes.length} 筆）`;
+        }
+      }
+
+      const stepsEl = document.getElementById('stroke-steps');
+      if (stepsEl) {
+        stepsEl.innerHTML = strokes.map(([, sName], idx) => {
+          const isDone = practiceMode === 'guided' ? idx < guidedNextStroke : idx < animStep;
+          const isActive = idx === curIdx;
+          return `<button type="button" class="step-chip ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="jumpToStroke(${idx + 1})">${idx + 1}. ${sName}</button>`;
+        }).join('');
+      }
+    }
+
+    function stopAnim() {
+      if (animTimer) {
+        clearInterval(animTimer);
+        animTimer = null;
+      }
+      isPlayingAnim = false;
+      const btn = document.getElementById('btn-play-strokes');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" class="btn-icon" aria-hidden="true"></i>播放筆順`;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+    }
+
+    function togglePlayStrokes() {
+      if (isPlayingAnim) {
+        stopAnim();
+        renderStrokeSvg();
+        return;
+      }
+      const strokes = getStrokesForChar(getCurrentItem(), appState.scriptMode);
+      isPlayingAnim = true;
+      animStep = 0;
+
+      const btn = document.getElementById('btn-play-strokes');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="pause" class="btn-icon" aria-hidden="true"></i>暫停播放`;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+
+      const advance = () => {
+        if (animStep < strokes.length) {
+          animStep += 1;
+          renderStrokeSvg();
+        } else {
+          stopAnim();
+          setPracticeFeedback(`「${activeGlyph(getCurrentItem())}」共 ${strokes.length} 畫筆順示範完畢，現在可直接在米字格中練習！`, 'positive');
+          renderStrokeSvg();
+        }
+      };
+
+      advance();
+      animTimer = setInterval(advance, animSpeedMs);
+    }
+
+    function stepStroke(delta) {
+      stopAnim();
+      const strokes = getStrokesForChar(getCurrentItem(), appState.scriptMode);
+      if (practiceMode === 'guided') {
+        guidedNextStroke = Math.max(0, Math.min(strokes.length, guidedNextStroke + delta));
+      } else {
+        animStep = Math.max(0, Math.min(strokes.length, animStep + delta));
+      }
+      renderStrokeSvg();
+    }
+
+    function jumpToStroke(stepNum) {
+      stopAnim();
+      const strokes = getStrokesForChar(getCurrentItem(), appState.scriptMode);
+      const clamped = Math.max(0, Math.min(strokes.length, stepNum));
+      if (practiceMode === 'guided') {
+        guidedNextStroke = clamped - 1;
+      } else {
+        animStep = clamped;
+      }
+      renderStrokeSvg();
+    }
+
+    function showCurrentHint() {
+      stopAnim();
+      const item = getCurrentItem();
+      const strokes = getStrokesForChar(item, appState.scriptMode);
+      if (practiceMode === 'guided' && guidedNextStroke < strokes.length) {
+        const [d, sName] = strokes[guidedNextStroke];
+        const start = parsePathStart(d);
+        setPracticeFeedback(`提示第 ${guidedNextStroke + 1} 畫（${sName}）：請從紅點位置 (${Math.round(start.x)}, ${Math.round(start.y)}) 起筆沿虛線描紅。`, 'normal');
+      } else {
+        animStep = strokes.length;
+        renderStrokeSvg();
+        setPracticeFeedback(`已顯示全字 ${strokes.length} 畫結構參考。`, 'normal');
+      }
+    }
+
+    function setPracticeFeedback(msg, kind) {
+      const el = document.getElementById('practice-feedback');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'inline-notice';
+      if (kind === 'error') el.classList.add('is-error');
+      if (kind === 'positive') el.classList.add('is-positive');
+    }
+
+    // =========================================================================
+    // 9. Pointer Canvas Drawing & Guided Stroke Validation
+    // =========================================================================
+    function setupCanvas() {
+      const frame = document.getElementById('mizige-frame');
+      const canvas = document.getElementById('draw-canvas');
+      if (!frame || !canvas) return;
+      const rect = frame.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(240, Math.round(rect.width * dpr));
+      canvas.height = Math.max(240, Math.round(rect.height * dpr));
+      redrawCanvas();
+    }
+
+    function redrawCanvas() {
+      const canvas = document.getElementById('draw-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const drawStrokeList = (list, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = Math.max(6, canvas.width * 0.042);
+        list.forEach((pts) => {
+          if (!pts || pts.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo((pts[0].x / 100) * canvas.width, (pts[0].y / 100) * canvas.height);
+          for (let i = 1; i < pts.length; i++) {
+            ctx.lineTo((pts[i].x / 100) * canvas.width, (pts[i].y / 100) * canvas.height);
+          }
+          ctx.stroke();
+        });
+      };
+
+      const rootStyles = getComputedStyle(document.documentElement);
+      const sumiColor = rootStyles.getPropertyValue('--on-surface').trim() || 'CanvasText';
+      const cinnabarColor = rootStyles.getPropertyValue('--tertiary').trim() || 'Highlight';
+      drawStrokeList(freeStrokes, sumiColor);
+      if (activePointerStroke) {
+        drawStrokeList([activePointerStroke], cinnabarColor);
+      }
+    }
+
+    function getNormalizedCoords(evt) {
+      const canvas = document.getElementById('draw-canvas');
+      if (!canvas) return { x: 50, y: 50 };
+      const rect = canvas.getBoundingClientRect();
+      const x = ((evt.clientX - rect.left) / rect.width) * 100;
+      const y = ((evt.clientY - rect.top) / rect.height) * 100;
+      return { x: Math.max(0, Math.min(100, x)), y: Math.max(0, Math.min(100, y)) };
+    }
+
+    function dist(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    function evaluateGuidedStroke(userPts, targetPathD) {
+      if (!userPts || userPts.length < 2) return false;
+      const targetPts = parsePathPoints(targetPathD);
+      if (targetPts.length < 2) return true;
+      const tStart = targetPts[0];
+      const tEnd = targetPts[targetPts.length - 1];
+      const uStart = userPts[0];
+      const uEnd = userPts[userPts.length - 1];
+
+      const startNear = dist(uStart, tStart) <= 24;
+      const endNear = dist(uEnd, tEnd) <= 26;
+      // Check path length isn't just a tiny tap
+      let userLen = 0;
+      for (let i = 1; i < userPts.length; i++) userLen += dist(userPts[i - 1], userPts[i]);
+      const targetLen = dist(tStart, tEnd);
+      const minLenOk = userLen >= Math.max(6, targetLen * 0.45);
+      return startNear && endNear && minLenOk;
+    }
+
+    function initCanvasListeners() {
+      const canvas = document.getElementById('draw-canvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        stopAnim();
+        canvas.setPointerCapture(e.pointerId);
+        isDrawing = true;
+        activePointerStroke = [getNormalizedCoords(e)];
+        redrawCanvas();
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing || !activePointerStroke) return;
+        e.preventDefault();
+        activePointerStroke.push(getNormalizedCoords(e));
+        redrawCanvas();
+      });
+
+      const finishStroke = () => {
+        if (!isDrawing || !activePointerStroke) return;
+        isDrawing = false;
+        const finished = activePointerStroke;
+        activePointerStroke = null;
+
+        if (practiceMode === 'free') {
+          if (finished.length >= 2) {
+            freeStrokes.push(finished);
+            setPracticeFeedback(`自由臨摹：已完成 ${freeStrokes.length} 筆，可繼續書寫或按「清除重寫」。`, 'normal');
+          }
+          redrawCanvas();
+          renderStrokeSvg();
+          return;
+        }
+
+        // Guided Mode evaluation
+        const item = getCurrentItem();
+        const strokes = getStrokesForChar(item, appState.scriptMode);
+        if (guidedNextStroke >= strokes.length) {
+          redrawCanvas();
+          return;
+        }
+        const [targetD, strokeName] = strokes[guidedNextStroke];
+        if (evaluateGuidedStroke(finished, targetD)) {
+          guidedNextStroke += 1;
+          redrawCanvas();
+          renderStrokeSvg();
+          if (guidedNextStroke >= strokes.length) {
+            appState.practiceCounts[item.r] = (appState.practiceCounts[item.r] || 0) + 1;
+            saveState();
+            renderMetrics();
+            setPracticeFeedback(`太棒了！「${activeGlyph(item)}」全部 ${strokes.length} 畫描紅完成！`, 'positive');
+          } else {
+            const nextName = strokes[guidedNextStroke][1];
+            setPracticeFeedback(`第 ${guidedNextStroke} 畫（${strokeName}）正確！請繼續書寫第 ${guidedNextStroke + 1} 畫（${nextName}）。`, 'positive');
+          }
+        } else {
+          redrawCanvas();
+          setPracticeFeedback(`筆順起點或方向稍有偏差，請從紅點起筆並沿第 ${guidedNextStroke + 1} 畫（${strokeName}）虛線書寫。`, 'error');
+        }
+      };
+
+      canvas.addEventListener('pointerup', finishStroke);
+      canvas.addEventListener('pointercancel', finishStroke);
+    }
+
+    function undoDrawing() {
+      stopAnim();
+      if (practiceMode === 'free') {
+        freeStrokes.pop();
+        redrawCanvas();
+        renderStrokeSvg();
+      } else if (guidedNextStroke > 0) {
+        guidedNextStroke -= 1;
+        renderStrokeSvg();
+        setPracticeFeedback(`已退回至第 ${guidedNextStroke + 1} 畫。`, 'normal');
+      }
+    }
+
+    function clearPractice() {
+      stopAnim();
+      freeStrokes = [];
+      guidedNextStroke = 0;
+      animStep = 0;
+      redrawCanvas();
+      renderStrokeSvg();
+      setPracticeFeedback(`畫布已清除，請依序從第 1 畫開始練習。`, 'normal');
+    }
+
+    // =========================================================================
+    // 10. Quick Quiz Logic
+    // =========================================================================
+    function buildQuizQuestion() {
+      let pool = getFilteredList();
+      if (pool.length < 4) pool = CHAR_DATA;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const others = CHAR_DATA.filter((c) => c.r !== target.r);
+      // Pick 3 distractors
+      const shuffled = others.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+      const choices = [target, ...shuffled].sort(() => Math.random() - 0.5);
+
+      currentQuizTarget = target;
+      currentQuizChoices = choices;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      if (!currentQuizTarget) return;
+      const zyEl = document.getElementById('quiz-zhuyin');
+      const pyEl = document.getElementById('quiz-pinyin');
+      const clueEl = document.getElementById('quiz-clue');
+      const fbEl = document.getElementById('quiz-feedback');
+      const optEl = document.getElementById('quiz-options');
+
+      if (zyEl) {
+        zyEl.style.display = (appState.phoneticMode === 'pinyin') ? 'none' : 'inline';
+        zyEl.textContent = currentQuizTarget.z;
+      }
+      if (pyEl) {
+        pyEl.style.display = (appState.phoneticMode === 'zhuyin') ? 'none' : 'inline';
+        pyEl.textContent = currentQuizTarget.p;
+      }
+      if (clueEl) clueEl.textContent = `詞義提示：${currentQuizTarget.m}`;
+      if (fbEl) {
+        fbEl.className = 'inline-notice';
+        fbEl.textContent = `請選出與讀音及詞義相符的漢字。`;
+      }
+      if (optEl) {
+        optEl.innerHTML = currentQuizChoices.map((c) => {
+          const g = activeGlyph(c);
+          return `
+            <button type="button" class="quiz-option" onclick="answerQuiz(${c.r}, this)">
+              <span class="quiz-option-char">${g}</span>
+              <span style="font-family: var(--font-label); font-size: 0.75rem; opacity: 0.72;">字頻 #${c.r}</span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function answerQuiz(chosenRank, btn) {
+      if (quizAnswered || !currentQuizTarget) return;
+      quizAnswered = true;
+      appState.quizTotal += 1;
+      const isCorrect = chosenRank === currentQuizTarget.r;
+      if (isCorrect) appState.quizCorrect += 1;
+
+      const optBtns = document.querySelectorAll('#quiz-options .quiz-option');
+      optBtns.forEach((b, idx) => {
+        b.disabled = true;
+        const c = currentQuizChoices[idx];
+        if (c && c.r === currentQuizTarget.r) b.classList.add('is-correct');
+        else if (b === btn && !isCorrect) b.classList.add('is-wrong');
+      });
+
+      const fbEl = document.getElementById('quiz-feedback');
+      if (fbEl) {
+        const tg = activeGlyph(currentQuizTarget);
+        if (isCorrect) {
+          fbEl.className = 'inline-notice is-positive';
+          fbEl.textContent = `答對了！「${tg}」（${currentQuizTarget.z} / ${currentQuizTarget.p}）為字頻第 ${currentQuizTarget.r} 名。`;
+        } else {
+          fbEl.className = 'inline-notice is-error';
+          fbEl.textContent = `正確答案是「${tg}」（${currentQuizTarget.z} / ${currentQuizTarget.p}）。`;
+        }
+      }
+      saveState();
+      renderMetrics();
+    }
+
+    function speakQuizPrompt() {
+      if (currentQuizTarget) speakText(activeGlyph(currentQuizTarget));
+    }
+
+    function nextQuizQuestion() {
+      buildQuizQuestion();
+    }
+
+    // =========================================================================
+    // 11. Control Handlers (Hoisted function declarations)
+    // =========================================================================
+    function setScriptMode(mode) {
+      appState.scriptMode = mode === 'simp' ? 'simp' : 'trad';
+      const bTrad = document.getElementById('btn-script-trad');
+      const bSimp = document.getElementById('btn-script-simp');
+      if (bTrad) bTrad.setAttribute('aria-pressed', String(appState.scriptMode === 'trad'));
+      if (bSimp) bSimp.setAttribute('aria-pressed', String(appState.scriptMode === 'simp'));
+      clearPractice();
+      renderAll();
+      renderQuiz();
+      saveState();
+    }
+
+    function setPhoneticMode(mode) {
+      appState.phoneticMode = mode;
+      renderAll();
+      renderQuiz();
+      saveState();
+    }
+
+    function setFilterMode(mode) {
+      appState.filterMode = mode;
+      const list = getFilteredList();
+      if (list.length > 0 && !list.some((x) => x.r === appState.currentRank)) {
+        appState.currentRank = list[0].r;
+        clearPractice();
+      }
+      renderAll();
+      saveState();
+    }
+
+    function setSearchQuery(q) {
+      appState.searchQuery = q;
+      const list = getFilteredList();
+      if (list.length > 0 && !list.some((x) => x.r === appState.currentRank)) {
+        appState.currentRank = list[0].r;
+        clearPractice();
+      }
+      renderAll();
+    }
+
+    function clearFilters() {
+      appState.filterMode = 'all';
+      appState.searchQuery = '';
+      const sel = document.getElementById('select-filter');
+      if (sel) sel.value = 'all';
+      const inp = document.getElementById('input-search');
+      if (inp) inp.value = '';
+      renderAll();
+      saveState();
+    }
+
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      const bSlow = document.getElementById('btn-rate-slow');
+      const bNorm = document.getElementById('btn-rate-normal');
+      if (bSlow) bSlow.setAttribute('aria-pressed', String(rate < 0.9));
+      if (bNorm) bNorm.setAttribute('aria-pressed', String(rate >= 0.9));
+      saveState();
+    }
+
+    function selectChar(rank) {
+      appState.currentRank = rank;
+      clearPractice();
+      renderAll();
+      saveState();
+      if (window.innerWidth <= 860) {
+        const el = document.getElementById('hero-char-tile');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function stepCard(delta) {
+      const list = getFilteredList();
+      const pool = list.length > 0 ? list : CHAR_DATA;
+      let idx = pool.findIndex((c) => c.r === appState.currentRank);
+      if (idx === -1) idx = 0;
+      const nextIdx = (idx + delta + pool.length) % pool.length;
+      selectChar(pool[nextIdx].r);
+    }
+
+    function pickRandomCard() {
+      const list = getFilteredList();
+      const pool = list.length > 1 ? list.filter((c) => c.r !== appState.currentRank) : CHAR_DATA;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick) selectChar(pick.r);
+    }
+
+    function toggleCardBlind() {
+      blindMode = !blindMode;
+      renderFlashcard();
+    }
+
+    function revealBlindOnce() {
+      blindMode = false;
+      if (appState.phoneticMode === 'hide') {
+        appState.phoneticMode = 'both';
+        const sel = document.getElementById('select-phonetic');
+        if (sel) sel.value = 'both';
+      }
+      renderAll();
+      saveState();
+    }
+
+    function toggleStar() {
+      const r = appState.currentRank;
+      const idx = appState.starredRanks.indexOf(r);
+      if (idx >= 0) appState.starredRanks.splice(idx, 1);
+      else appState.starredRanks.push(r);
+      renderAll();
+      saveState();
+    }
+
+    function toggleMaster() {
+      const r = appState.currentRank;
+      const idx = appState.masteredRanks.indexOf(r);
+      if (idx >= 0) appState.masteredRanks.splice(idx, 1);
+      else appState.masteredRanks.push(r);
+      renderAll();
+      saveState();
+    }
+
+    function setPracticeMode(mode) {
+      practiceMode = mode === 'free' ? 'free' : 'guided';
+      const bG = document.getElementById('btn-mode-guided');
+      const bF = document.getElementById('btn-mode-free');
+      if (bG) bG.setAttribute('aria-pressed', String(practiceMode === 'guided'));
+      if (bF) bF.setAttribute('aria-pressed', String(practiceMode === 'free'));
+      clearPractice();
+      if (practiceMode === 'free') {
+        setPracticeFeedback(`已切換為「自由臨摹」模式，可自由練習整字結構與筆勢。`, 'normal');
+      } else {
+        setPracticeFeedback(`已切換為「依序描紅」模式，請從第 1 畫紅點位置起筆。`, 'normal');
+      }
+    }
+
+    function toggleWatermark(checked) {
+      showWatermark = !!checked;
+      renderStrokeSvg();
+    }
+
+    function toggleStrokeNumbers(checked) {
+      showNumbers = !!checked;
+      renderStrokeSvg();
+    }
+
+    function setAnimSpeed(val) {
+      animSpeedMs = parseInt(val, 10) || 700;
+      if (isPlayingAnim) {
+        stopAnim();
+        togglePlayStrokes();
+      }
+    }
+
+    function exportProgressCsv() {
+      const header = `Rank,Traditional,Simplified,Zhuyin,Pinyin,Mastered,Starred,PracticeCount\n`;
+      const rows = CHAR_DATA.map((c) => {
+        const m = appState.masteredRanks.includes(c.r) ? 'Yes' : 'No';
+        const s = appState.starredRanks.includes(c.r) ? 'Yes' : 'No';
+        const p = appState.practiceCounts[c.r] || 0;
+        return `${c.r},"${c.t}","${c.s}","${c.z}","${c.p}",${m},${s},${p}`;
+      }).join('\n');
+      const csv = '\uFEFF' + header + rows;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'chinese_top_100_progress.csv'
+        });
+      }
+    }
+
+    function resetProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認重設`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" class="btn-icon" aria-hidden="true"></i>重設學習紀錄`;
+      appState.masteredRanks = [];
+      appState.starredRanks = [];
+      appState.practiceCounts = {};
+      appState.quizCorrect = 0;
+      appState.quizTotal = 0;
+      renderAll();
+      saveState();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    }
+
+    function renderAll() {
+      renderMetrics();
+      renderFlashcard();
+      renderStrokeSvg();
+      renderGrid();
+    }
+
+    // =========================================================================
+    // 12. Initialization
+    // =========================================================================
+    async function initApp() {
+      await loadState();
+
+      // Sync UI controls from restored state
+      const bTrad = document.getElementById('btn-script-trad');
+      const bSimp = document.getElementById('btn-script-simp');
+      if (bTrad) bTrad.setAttribute('aria-pressed', String(appState.scriptMode === 'trad'));
+      if (bSimp) bSimp.setAttribute('aria-pressed', String(appState.scriptMode === 'simp'));
+
+      const selPhon = document.getElementById('select-phonetic');
+      if (selPhon) selPhon.value = appState.phoneticMode;
+
+      const selFilter = document.getElementById('select-filter');
+      if (selFilter) selFilter.value = appState.filterMode;
+
+      const bSlow = document.getElementById('btn-rate-slow');
+      const bNorm = document.getElementById('btn-rate-normal');
+      if (bSlow) bSlow.setAttribute('aria-pressed', String(appState.speechRate < 0.9));
+      if (bNorm) bNorm.setAttribute('aria-pressed', String(appState.speechRate >= 0.9));
+
+      initCanvasListeners();
+      setupCanvas();
+      window.addEventListener('resize', setupCanvas);
+
+      renderAll();
+      buildQuizQuestion();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
